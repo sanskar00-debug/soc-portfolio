@@ -1,0 +1,204 @@
+{
+  "githubUsername": "sanskar00-debug",
+  "githubRepoCount": 24,
+  "projects": [
+    {
+      "id": "soar",
+      "category": "soar",
+      "badge": "SOAR Automation",
+      "badgeTone": "cyan",
+      "lang": "Python",
+      "title": "Security SOAR Playbook Engine",
+      "summary": "Decoupled incident response runner enriching adversary IPs via VirusTotal API (with simulation fallback), executing perimeter IP containment playbooks, and sending ChatOps incident cards.",
+      "impact": "Zero-trust .env secrets · Automated containment",
+      "tags": ["VirusTotal API", "ChatOps", "JSON Schema", "REST API"],
+      "primaryLabel": "Case Study",
+      "ctaLabel": "GitHub",
+      "ctaUrl": "https://github.com/sanskar00-debug/security_soar_playbook_engine",
+      "caseStudy": {
+        "category": "SOAR & CHATOPS AUTOMATION",
+        "problem": "Tier-1 SOC analysts lose valuable response minutes manually looking up suspicious IPs, writing escalation tickets, and executing perimeter blocks across disconnected consoles.",
+        "architecture": "[Detection Output]\n  └─► soar_playbook_engine.py (Python + requests)\n        ├─► VirusTotal API Enrichment (dual-mode simulation fallback)\n        ├─► config/webhook_routing_spec.json (declarative routing)\n        ├─► playbooks/automated_ip_containment.bat (perimeter block)\n        └─► Color-Coded ChatOps Webhook Card (SOC channel)",
+        "highlights": [
+          "Decoupled routing logic from Python execution using a declarative JSON specification schema.",
+          "Zero-trust credential hygiene via .env.example and .gitignore preventing leaked API keys.",
+          "Fail-safe simulation fallback keeps triage pipelines testable when live API keys are absent."
+        ],
+        "repo": "https://github.com/sanskar00-debug/security_soar_playbook_engine"
+      }
+    },
+    {
+      "id": "kafka",
+      "category": "detection",
+      "badge": "Streaming SIEM",
+      "badgeTone": "green",
+      "lang": "Docker · Kafka",
+      "title": "Real-Time Log Stream & Ingestion Pipeline",
+      "summary": "Event-driven Apache Kafka (KRaft) + MongoDB telemetry pipeline sanitizing multi-server firewall feeds and running real-time brute-force (≥5 failed logins) and exfiltration (>400 MB) detection rules.",
+      "impact": "20% lower target query latency",
+      "tags": ["Apache Kafka", "MongoDB", "Docker", "Linux"],
+      "primaryLabel": "Case Study",
+      "ctaLabel": "GitHub",
+      "ctaUrl": "https://github.com/sanskar00-debug/realtime-logstream-ingestion-pipeline",
+      "caseStudy": {
+        "category": "STREAMING SIEM & LOG PIPELINE",
+        "problem": "Raw multi-server firewall telemetry arrives inconsistently and causes slow query response times during active investigations when stored without normalization.",
+        "architecture": "[real_producer.py]\n  └─► Apache Kafka (KRaft mode · Docker · :9092)\n        └─► real_consumer.py (sanitization + triage rules)\n              ├─► Brute-Force Rule: failed_logins >= 5\n              ├─► Exfiltration Rule: payload_mb > 400.0 MB\n              └─► MongoDB Document Store (Docker · :27017)",
+        "highlights": [
+          "Built fully containerized orchestration with Docker Kafka (KRaft) and MongoDB.",
+          "Standardizes inconsistent JSON field keys before indexing to stop downstream query failures.",
+          "Reduced target query latency by 20% while classifying live brute-force and exfiltration alerts."
+        ],
+        "repo": "https://github.com/sanskar00-debug/realtime-logstream-ingestion-pipeline"
+      }
+    },
+    {
+      "id": "kmeans",
+      "category": "detection",
+      "badge": "ML Detection",
+      "badgeTone": "amber",
+      "lang": "Scikit-Learn",
+      "title": "Security Telemetry Anomaly Engine",
+      "summary": "Unsupervised K-Means clustering pipeline with Z-score StandardScaler normalization isolating brute-force and high-volume exfiltration sessions without labeled attack signatures.",
+      "impact": "Exports SIEM-ready alert CSVs",
+      "tags": ["K-Means", "StandardScaler", "Pandas", "Python"],
+      "primaryLabel": "Case Study",
+      "ctaLabel": "GitHub",
+      "ctaUrl": "https://github.com/sanskar00-debug/security-telemetry-anomaly-engine",
+      "caseStudy": {
+        "category": "UNSUPERVISED ML THREAT DETECTION",
+        "problem": "Static signature rules generate alert fatigue while missing low-and-slow credential stuffing or novel exfiltration patterns with no historical labels.",
+        "architecture": "[Raw Auth Telemetry: failed logins, duration, payload MB]\n  └─► StandardScaler Z-Score Normalization\n        └─► K-Means Clustering (Euclidean Distance)\n              ├─► Cluster 0: Authorized Baseline (90–95%)\n              ├─► Cluster 1: HIGH_RISK_BRUTE_FORCE\n              └─► Cluster 2: CRITICAL_EXFILTRATION\n                    └─► documents/high_risk_security_alerts.csv",
+        "highlights": [
+          "Requires zero labeled attack datasets—resilient against modified or zero-day patterns.",
+          "Prevents scalar dominance between discrete login counters and multi-GB payload transfers.",
+          "Exports clean CSV artifacts ready for Splunk, Elastic, or Microsoft Sentinel ingestion."
+        ],
+        "repo": "https://github.com/sanskar00-debug/security-telemetry-anomaly-engine"
+      }
+    },
+    {
+      "id": "cspm",
+      "category": "soar",
+      "badge": "Cloud Security",
+      "badgeTone": "cyan",
+      "lang": "CIS Benchmarks",
+      "title": "Cloud Security Posture Engine (CSPM)",
+      "summary": "Declarative compliance auditing engine checking cloud storage exposure/encryption, unrestricted ingress ports, and IAM MFA/key lifecycles, exporting normalized drift CSV matrices.",
+      "impact": "3-domain automated CIS drift audits",
+      "tags": ["CSPM", "CIS Controls", "JSON Rules", "Python"],
+      "primaryLabel": "Case Study",
+      "ctaLabel": "GitHub",
+      "ctaUrl": "https://github.com/sanskar00-debug/cloud-security-posture-engine",
+      "caseStudy": {
+        "category": "CLOUD SECURITY POSTURE MANAGEMENT",
+        "problem": "Configuration drift in cloud storage, ingress rules, and identity policies frequently exposes enterprise assets before periodic manual audits catch them.",
+        "architecture": "[data/mock_cloud_infrastructure.json]\n  └─► cloud_cspm_audit_engine.py\n        ├─► Policy Rules: config/compliance_rules.json (CIS)\n        ├─► Storage (public exposure / at-rest encryption)\n        ├─► Network (unrestricted edge ports)\n        ├─► Identity (MFA enforcement / key lifecycle)\n        └─► cloud_compliance_drift_report.csv",
+        "highlights": [
+          "Declarative JSON rule definitions separate policy baselines from audit engine code.",
+          "Evaluates three high-impact cloud risk vectors across multi-tier infrastructure assets.",
+          "Exports normalized CSV drift logs directly consumable by BI and SOC dashboards."
+        ],
+        "repo": "https://github.com/sanskar00-debug/cloud-security-posture-engine"
+      }
+    },
+    {
+      "id": "cisco",
+      "category": "detection",
+      "badge": "Live Dashboard",
+      "badgeTone": "green",
+      "lang": "Tableau Public",
+      "title": "Cisco Network Telemetry Monitor",
+      "summary": "Interactive enterprise telemetry dashboard monitoring NetFlow and syslog events across firewalls, core routers, and edge switches to flag packet-drop spikes and regional threat clusters.",
+      "impact": "6,400+ simulated network transactions",
+      "tags": ["NetFlow", "Syslog", "Tableau", "SQL"],
+      "primaryLabel": "Case Study",
+      "ctaLabel": "Live Demo",
+      "ctaUrl": "https://public.tableau.com/views/Book1_17925810876030/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link",
+      "caseStudy": {
+        "category": "NETWORK TELEMETRY & VISUALIZATION",
+        "problem": "Distributed network hardware generates dense syslog and NetFlow data where sudden packet-drop spikes and regional anomalies are hard to spot in raw tables.",
+        "architecture": "[Syslog & NetFlow Events — 6,400+ simulated transactions]\n  └─► Normalized SQL Storage (MySQL / Oracle SQL)\n        └─► Python Anomaly Filtering\n              └─► Interactive Tableau Public Command Dashboard",
+        "highlights": [
+          "Unified hardware health mapping across Firewalls, Core Routers, and Edge Switches.",
+          "Granular timeline tracking bandwidth velocity and consecutive packet-drop anomalies.",
+          "Public live interactive dashboard hosted on Tableau Public."
+        ],
+        "repo": "https://github.com/sanskar00-debug/Cisco-Network-Telemetry-Dashboard",
+        "demo": "https://public.tableau.com/views/Book1_17925810876030/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link"
+      }
+    },
+    {
+      "id": "ai-data",
+      "category": "data",
+      "badge": "Data Pipeline",
+      "badgeTone": "cyan",
+      "lang": "Jupyter · Python",
+      "title": "AI-Powered Opportunity Analytics",
+      "summary": "Python data pipeline and dashboard evaluating registration patterns, engagement milestones, and geographic distributions across academic opportunity cohorts.",
+      "impact": "8,500+ records processed · 1 GitHub Star",
+      "tags": ["Python", "Pandas", "Analytics"],
+      "primaryLabel": "Details",
+      "ctaLabel": "GitHub",
+      "ctaUrl": "https://github.com/sanskar00-debug/AI-Powered-Data-Analysis-Team-15",
+      "caseStudy": {
+        "category": "DATA ENGINEERING & ANALYTICS",
+        "problem": "Evaluating large-scale registration and participation cohorts required structured cleaning and multi-dimensional KPI tracking.",
+        "architecture": "[8,500+ Academic Opportunity Records]\n  └─► Python & Pandas ETL Pipeline\n        └─► Geographic & Milestone Engagement Dashboard",
+        "highlights": [
+          "Processed 8,500+ records tracking engagement milestones and geographic trends.",
+          "Demonstrates clean Python data pipeline practices complementing security telemetry work."
+        ],
+        "repo": "https://github.com/sanskar00-debug/AI-Powered-Data-Analysis-Team-15"
+      }
+    },
+    {
+      "id": "brief",
+      "category": "data",
+      "badge": "LLM Workflow",
+      "badgeTone": "amber",
+      "lang": "Streamlit · LangChain",
+      "title": "Multi-Stage AI Executive Brief System",
+      "summary": "3-stage prompt chain built with Streamlit, LangChain, and Gemini API converting unstructured industry reports into structured executive briefs with strict data-integrity checks.",
+      "impact": "Automated report synthesis & validation",
+      "tags": ["LangChain", "Gemini API", "Streamlit"],
+      "primaryLabel": "Details",
+      "ctaLabel": "GitHub",
+      "ctaUrl": "https://github.com/sanskar00-debug/Multi-Stage-AI-Productivity-System",
+      "caseStudy": {
+        "category": "AI AUTOMATION WORKFLOW",
+        "problem": "Analysts and leaders spend hours condensing dense, unstructured reports into verified executive summaries.",
+        "architecture": "[Unstructured Report Input]\n  └─► 3-Stage Prompt Chain (Streamlit + LangChain + Gemini API)\n        └─► Structured Executive Brief with Integrity Checks",
+        "highlights": [
+          "Multi-stage verification reduces hallucinated numbers in board-ready summaries.",
+          "Showcases practical API orchestration and structured output validation."
+        ],
+        "repo": "https://github.com/sanskar00-debug/Multi-Stage-AI-Productivity-System"
+      }
+    },
+    {
+      "id": "ecoroute",
+      "category": "data",
+      "badge": "IoT Telemetry",
+      "badgeTone": "green",
+      "lang": "Python · IoT",
+      "title": "EcoRoute AI — Predictive Route Optimizer",
+      "summary": "Data-driven municipal fleet optimizer using real-time IoT sensor telemetry and predictive routing to replace static waste-collection schedules.",
+      "impact": "Up to 30% projected emissions reduction",
+      "tags": ["IoT Data", "Python", "Optimization"],
+      "primaryLabel": "Details",
+      "ctaLabel": "GitHub",
+      "ctaUrl": "https://github.com/sanskar00-debug/EcoRoute-AI",
+      "caseStudy": {
+        "category": "IOT TELEMETRY & OPTIMIZATION",
+        "problem": "Static municipal collection routes cause unnecessary fuel consumption and missed overflow events.",
+        "architecture": "[Real-Time IoT Bin Telemetry]\n  └─► Predictive Demand Engine (Python)\n        └─► Dynamic Truck Routing (up to 30% emissions cut)",
+        "highlights": [
+          "Applies real-time telemetry ingestion concepts to physical IoT infrastructure.",
+          "Models dynamic optimization delivering up to 30% projected carbon reduction."
+        ],
+        "repo": "https://github.com/sanskar00-debug/EcoRoute-AI"
+      }
+    }
+  ]
+}

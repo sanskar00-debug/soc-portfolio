@@ -1,0 +1,11 @@
+# Never commit secrets or API keys
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+cover-letter
+resume
+assests

@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanskar D. Muneshwar — SOC Analyst &amp; Detection Engineering Portfolio</title>
+  <meta name="description" content="SOC Analyst (L1/L2) and Cybersecurity Analyst with 2+ years of enterprise infrastructure log diagnostics across 100+ accounts, Python SOAR automation, Kafka log pipelines, KC7 Cyber (#4,333 global), and TryHackMe (Top 30%)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Sanskar Muneshwar Home">
+        <span class="brand-mark">SM</span>
+        <span>Sanskar Muneshwar</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#projects">Projects</a>
+        <a href="#labs">Threat Hunting</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" title="Toggle light/dark theme" aria-label="Toggle color theme">
+          <svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm btn-resume-nav" href="assets/Sanskar_Muneshwar_SOC_Analyst_Resume.pdf" download>Resume PDF</a>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill"><span class="status-dot"></span>Open to SOC L1/L2 &amp; Cybersecurity Analyst Roles</div>
+          <h1>Defending Systems Through <span class="gradient">Log Intelligence</span> &amp; Automated Response</h1>
+          <p class="hero-sub">
+            I'm <strong>Sanskar D. Muneshwar</strong> — a blue-team analyst with <strong>2+ years</strong> of SLA-bound production log diagnostics across <strong>100+ global enterprise accounts</strong> (Foresight Innovations / NCR Atleos), building Python SOAR playbooks, Kafka streaming pipelines, and verified threat-hunting skills across <strong>KC7 Cyber</strong> and <strong>TryHackMe</strong>.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="assets/Sanskar_Muneshwar_SOC_Analyst_Resume.pdf" download>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download ATS Resume
+            </a>
+            <a class="btn btn-secondary" href="#projects">Explore Case Studies</a>
+          </div>
+          <div class="social-strip">
+            <a class="chip-link" href="https://github.com/sanskar00-debug" target="_blank" rel="noopener">GitHub</a>
+            <a class="chip-link" href="https://linkedin.com/in/sanskar-muneshwar" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="chip-link" id="heroKc7Chip" href="https://kc7cyber.com/profile/Zero-two02" target="_blank" rel="noopener">KC7 Cyber · #4,333</a>
+            <a class="chip-link" id="heroThmChip" href="https://tryhackme.com/p/zerotw02" target="_blank" rel="noopener">TryHackMe · Top 30%</a>
+            <button class="chip-link" type="button" data-copy="sanskarmuneshwar2004@gmail.com" data-label="Email copied">Copy Email</button>
+          </div>
+        </div>
+
+        <!-- Interactive Live Artifact Console -->
+        <aside class="console-card" aria-label="Detection Engineering Code & Output Preview">
+          <div class="console-head">
+            <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="console-title" id="consoleFile">soar_playbook_engine.py</span>
+            <span class="badge badge-green">LIVE ARTIFACT</span>
+          </div>
+          <div class="console-tabs" role="tablist">
+            <button class="console-tab active" type="button" role="tab" aria-selected="true" data-console="soar">SOAR Engine</button>
+            <button class="console-tab" type="button" role="tab" aria-selected="false" data-console="kafka">Kafka Rule</button>
+            <button class="console-tab" type="button" role="tab" aria-selected="false" data-console="kmeans">K-Means Output</button>
+          </div>
+          <div class="console-body" id="consoleBody"></div>
+          <div class="console-foot">
+            <span id="consoleSource">Source: github.com/sanskar00-debug/security_soar_playbook_engine</span>
+            <button class="console-copy" id="consoleCopyBtn" type="button">Copy</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Verified KPI Strip -->
+    <section class="kpi-strip" aria-label="Verified Impact Metrics">
+      <div class="container kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-val cyan" data-count="100" data-suffix="+">100+</div>
+          <div class="kpi-label">Global Enterprise Accounts</div>
+          <div class="kpi-meta">SLA-bound diagnostics · NCR Atleos</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-val green" data-count="25" data-suffix="%">25%</div>
+          <div class="kpi-label">Faster Escalation Triage</div>
+          <div class="kpi-meta">Oracle SQL &amp; reproducible RCA</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-val cyan" id="kpiKc7Rank">#4,333</div>
+          <div class="kpi-label">KC7 Cyber Global Rank</div>
+          <div class="kpi-meta" id="kpiKc7Meta">9,047 pts · 247 questions solved</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-val green" id="kpiThmRank">Top 30%</div>
+          <div class="kpi-label">TryHackMe Pathfinder</div>
+          <div class="kpi-meta" id="kpiThmMeta">Silver League · 11 SOC rooms</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Detection Engineering &amp; Automation</div>
+            <h2>Featured Projects &amp; Case Studies</h2>
+            <p class="section-desc">Real blue-team tooling built to automate Tier-1 triage, stream telemetry, detect behavioral outliers, and audit cloud compliance.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter projects">
+            <button class="filter-btn active" type="button" data-filter="all">All (8)</button>
+            <button class="filter-btn" type="button" data-filter="soar">SOAR &amp; Cloud</button>
+            <button class="filter-btn" type="button" data-filter="detection">Detection &amp; Streaming</button>
+            <button class="filter-btn" type="button" data-filter="data">Data &amp; AI</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- 1. SOAR -->
+          <article class="project-card" data-category="soar">
+            <div class="project-top">
+              <span class="badge badge-cyan">SOAR Automation</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--text-dim);">Python</span>
+            </div>
+            <h3>Security SOAR Playbook Engine</h3>
+            <p class="project-summary">Decoupled incident response runner enriching adversary IPs via VirusTotal API (with simulation fallback), executing perimeter IP containment playbooks, and sending ChatOps incident cards.</p>
+            <div class="project-impact">Zero-trust .env secrets · Automated containment</div>
+            <div class="tag-row">
+              <span class="tag">VirusTotal API</span>
+              <span class="tag">ChatOps</span>
+              <span class="tag">JSON Schema</span>
+              <span class="tag">REST API</span>
+            </div>
+            <div class="project-foot">
+              <button class="btn btn-secondary btn-sm" type="button" data-case="soar">Case Study</button>
+              <a class="btn btn-primary btn-sm" href="https://github.com/sanskar00-debug/security_soar_playbook_engine" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <!-- 2. Kafka -->
+          <article class="project-card" data-category="detection">
+            <div class="project-top">
+              <span class="badge badge-green">Streaming SIEM</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--text-dim);">Docker · Kafka</span>
+            </div>
+            <h3>Real-Time Log Stream &amp; Ingestion Pipeline</h3>
+            <p class="project-summary">Event-driven Apache Kafka (KRaft) + MongoDB telemetry pipeline sanitizing multi-server firewall feeds and running real-time brute-force (&ge;5 failed logins) and exfiltration (&gt;400 MB) detection rules.</p>
+            <div class="project-impact">20% lower target query latency</div>
+            <div class="tag-row">
+              <span class="tag">Apache Kafka</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Linux</span>
+            </div>
+            <div class="project-foot">
+              <button class="btn btn-secondary btn-sm" type="button" data-case="kafka">Case Study</button>
+              <a class="btn btn-primary btn-sm" href="https://github.com/sanskar00-debug/realtime-logstream-ingestion-pipeline" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <!-- 3. Anomaly ML -->
+          <article class="project-card" data-category="detection">
+            <div class="project-top">
+              <span class="badge badge-amber">ML Detection</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--text-dim);">Scikit-Learn</span>
+            </div>
+            <h3>Security Telemetry Anomaly Engine</h3>
+            <p class="project-summary">Unsupervised K-Means clustering pipeline with Z-score StandardScaler normalization isolating brute-force and high-volume exfiltration sessions without labeled attack signatures.</p>
+            <div class="project-impact">Exports SIEM-ready alert CSVs</div>
+            <div class="tag-row">
+              <span class="tag">K-Means</span>
+              <span class="tag">StandardScaler</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">Python</span>
+            </div>
+            <div class="project-foot">
+              <button class="btn btn-secondary btn-sm" type="button" data-case="kmeans">Case Study</button>
+              <a class="btn btn-primary btn-sm" href="https://github.com/sanskar00-debug/security-telemetry-anomaly-engine" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <!-- 4. CSPM -->
+          <article class="project-card" data-category="soar">
+            <div class="project-top">
+              <span class="badge badge-cyan">Cloud Security</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--text-dim);">CIS Benchmarks</span>
+            </div>
+            <h3>Cloud Security Posture Engine (CSPM)</h3>
+            <p class="project-summary">Declarative compliance auditing engine checking cloud storage exposure/encryption, unrestricted ingress ports, and IAM MFA/key lifecycles, exporting normalized drift CSV matrices.</p>
+            <div class="project-impact">3-domain automated CIS drift audits</div>
+            <div class="tag-row">
+              <span class="tag">CSPM</span>
+              <span class="tag">CIS Controls</span>
+              <span class="tag">JSON Rules</span>
+              <span class="tag">Python</span>
+            </div>
+            <div class="project-foot">
+              <button class="btn btn-secondary btn-sm" type="button" data-case="cspm">Case Study</button>
+              <a class="btn btn-primary btn-sm" href="https://github.com/sanskar00-debug/cloud-security-posture-engine" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <!-- 5. Cisco Telemetry -->
+          <article class="project-card" data-category="detection">
+            <div class="project-top">
+              <span class="badge badge-green">Live Dashboard</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--text-dim);">Tableau Public</span>
+            </div>
+            <h3>Cisco Network Telemetry Monitor</h3>
+            <p class="project-summary">Interactive enterprise telemetry dashboard monitoring NetFlow and syslog events across firewalls, core routers, and edge switches to flag packet-drop spikes and regional threat clusters.</p>
+            <div class="project-impact">6,400+ simulated network transactions</div>
+            <div class="tag-row">
+              <span class="tag">NetFlow</span>
+              <span class="tag">Syslog</span>
+              <span class="tag">Tableau</span>
+              <span class="tag">SQL</span>
+            </div>
+            <div class="project-foot">
+              <button class="btn btn-secondary btn-sm" type="button" data-case="cisco">Case Study</button>
+              <a class="btn btn-primary btn-sm" href="https://public.tableau.com/views/Book1_17925810876030/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener">Live Demo</a>
+            </div>
+          </article>
+
+          <!-- 6. Additional: AI-Powered Data Analysis -->
+          <article class="project-card" data-category="data">
+            <div class="project-top">
+              <span class="badge badge-cyan">Data Pipeline</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--text-dim);">Jupyter · Python</span>
+            </div>
+            <h3>AI-Powered Opportunity Analytics</h3>
+            <p class="project-summary">Python data pipeline and dashboard evaluating registration patterns, engagement milestones, and geographic distributions across academic opportunity cohorts.</p>
+            <div class="project-impact">8,500+ records processed · 1 GitHub Star</div>
+            <div class="tag-row">
+              <span class="tag">Python</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">Analytics</span>
+            </div>
+            <div class="project-foot">
+              <button class="btn btn-secondary btn-sm" type="button" data-case="ai-data">Details</button>
+              <a class="btn btn-primary btn-sm" href="https://github.com/sanskar00-debug/AI-Powered-Data-Analysis-Team-15" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <!-- 7. Additional: Multi-Stage AI Briefing -->
+          <article class="project-card" data-category="data">
+            <div class="project-top">
+              <span class="badge badge-amber">LLM Workflow</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--text-dim);">Streamlit · LangChain</span>
+            </div>
+            <h3>Multi-Stage AI Executive Brief System</h3>
+            <p class="project-summary">3-stage prompt chain built with Streamlit, LangChain, and Gemini API converting unstructured industry reports into structured executive briefs with strict data-integrity checks.</p>
+            <div class="project-impact">Automated report synthesis &amp; validation</div>
+            <div class="tag-row">
+              <span class="tag">LangChain</span>
+              <span class="tag">Gemini API</span>
+              <span class="tag">Streamlit</span>
+            </div>
+            <div class="project-foot">
+              <button class="btn btn-secondary btn-sm" type="button" data-case="brief">Details</button>
+              <a class="btn btn-primary btn-sm" href="https://github.com/sanskar00-debug/Multi-Stage-AI-Productivity-System" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <!-- 8. Additional: EcoRoute-AI -->
+          <article class="project-card" data-category="data">
+            <div class="project-top">
+              <span class="badge badge-green">IoT Telemetry</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--text-dim);">Python · IoT</span>
+            </div>
+            <h3>EcoRoute AI — Predictive Route Optimizer</h3>
+            <p class="project-summary">Data-driven municipal fleet optimizer using real-time IoT sensor telemetry and predictive routing to replace static waste-collection schedules.</p>
+            <div class="project-impact">Up to 30% projected emissions reduction</div>
+            <div class="tag-row">
+              <span class="tag">IoT Data</span>
+              <span class="tag">Python</span>
+              <span class="tag">Optimization</span>
+            </div>
+            <div class="project-foot">
+              <button class="btn btn-secondary btn-sm" type="button" data-case="ecoroute">Details</button>
+              <a class="btn btn-primary btn-sm" href="https://github.com/sanskar00-debug/EcoRoute-AI" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <!-- 9. GitHub Archive CTA Card (balances 3x3 grid cleanly) -->
+          <article class="project-card project-cta-card" data-category="all-cta" style="border-style:dashed;justify-content:center;align-items:flex-start;background:linear-gradient(160deg,rgba(34,211,238,0.06),rgba(52,211,153,0.04));">
+            <span class="badge badge-cyan" id="githubRepoBadge" style="margin-bottom:0.85rem;">24 Public Repos</span>
+            <h3>Explore the Full Engineering Archive</h3>
+            <p class="project-summary" style="flex-grow:0;margin-bottom:1.15rem;">Browse SQL analyses, Power BI &amp; Tableau dashboards, IBM SkillsBuild AI notebooks, and live web deployments on GitHub.</p>
+            <div style="display:flex;gap:0.55rem;flex-wrap:wrap;width:100%;">
+              <a class="btn btn-primary btn-sm" style="flex:1;" href="https://github.com/sanskar00-debug" target="_blank" rel="noopener">Visit GitHub</a>
+              <a class="btn btn-secondary btn-sm" style="flex:1;" href="https://kc7cyber.com/profile/Zero-two02" target="_blank" rel="noopener">KC7 Profile</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hands-On Labs & Threat Hunting -->
+    <section class="section" id="labs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Verified Blue-Team Practice</div>
+            <h2>Threat Hunting &amp; SOC Labs</h2>
+            <p class="section-desc">Live, publicly verifiable investigation metrics loaded from <code>data/labs.json</code> across KC7 Cyber and TryHackMe.</p>
+          </div>
+          <div class="radar-header-right">
+            <div class="radar-widget" aria-label="SOC Threat Detection Radar">
+              <svg class="radar-svg" viewBox="0 0 120 120" role="img" aria-label="Animated threat detection radar">
+                <defs>
+                  <linearGradient id="radarSweepGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.48" />
+                    <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+                  </linearGradient>
+                  <clipPath id="radarClip">
+                    <circle cx="60" cy="60" r="52" />
+                  </clipPath>
+                </defs>
+                <circle cx="60" cy="60" r="52" class="radar-bg" />
+                <circle cx="60" cy="60" r="36" class="radar-ring" />
+                <circle cx="60" cy="60" r="20" class="radar-ring" />
+                <line x1="8" y1="60" x2="112" y2="60" class="radar-axis" />
+                <line x1="60" y1="8" x2="60" y2="112" class="radar-axis" />
+                <g clip-path="url(#radarClip)">
+                  <g class="radar-sweep">
+                    <path d="M60 60 L60 8 A52 52 0 0 1 106 36 Z" fill="url(#radarSweepGrad)" />
+                    <line x1="60" y1="60" x2="60" y2="8" class="radar-arm" />
+                  </g>
+                </g>
+                <circle cx="60" cy="60" r="3" class="radar-center" />
+                <!-- Interactive Detection Blips -->
+                <circle cx="78" cy="34" r="3.4" class="radar-blip blip-red" data-radar-case="kafka" data-radar-label="Exfil Rule >400MB (Kafka)" />
+                <circle cx="42" cy="40" r="3" class="radar-blip blip-amber" data-radar-case="kmeans" data-radar-label="Brute-Force Cluster (K-Means)" />
+                <circle cx="84" cy="74" r="2.8" class="radar-blip blip-cyan" data-radar-case="soar" data-radar-label="VirusTotal IoC (SOAR)" />
+                <circle cx="38" cy="78" r="2.6" class="radar-blip blip-green" data-radar-case="cspm" data-radar-label="CIS Posture Drift (CSPM)" />
+              </svg>
+              <div class="radar-meta">
+                <div class="radar-status"><span class="status-dot"></span>RADAR ACTIVE</div>
+                <div class="radar-readout" id="radarReadout">4 signals · Hover blip</div>
+                <div class="labs-updated-pill" id="labsUpdated">Synced: 2026-12-20</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="labs-grid">
+          <!-- KC7 Cyber -->
+          <article class="lab-card" id="kc7Card">
+            <div class="lab-header">
+              <div>
+                <div class="lab-brand">KC7 Cyber</div>
+                <div class="lab-handle" id="kc7Handle">@Zero-two02 · Level 20 · Security Operations Analyst</div>
+              </div>
+              <a class="btn btn-secondary btn-sm" id="kc7VerifyLink" href="https://kc7cyber.com/profile/Zero-two02" target="_blank" rel="noopener">Verify Profile</a>
+            </div>
+
+            <div class="lab-stats" id="kc7Stats">
+              <div class="lab-stat"><strong>#4,333</strong><span>Global Rank</span></div>
+              <div class="lab-stat"><strong>9,047</strong><span>Total Points</span></div>
+              <div class="lab-stat"><strong>247</strong><span>Questions</span></div>
+              <div class="lab-stat"><strong>9</strong><span>Badges</span></div>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-label">
+                <span id="kc7PathName">Career Path: Security Analyst I</span>
+                <span id="kc7PathMeta">6 / 7 modules (86%)</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" id="kc7PathFill" style="width:86%;"></div></div>
+            </div>
+
+            <div class="thm-badge-wrap">
+              <div class="thm-badge-label">
+                <span>Active Threat-Hunting Telemetry</span>
+                <span class="mono" style="color:var(--accent);font-size:0.68rem;">KQL · VirusTotal</span>
+              </div>
+              <div class="kc7-mini-grid">
+                <div><strong id="kc7Hours">16.0 hrs</strong><span>Active Play</span></div>
+                <div><strong id="kc7Streak">6 days</strong><span>Current Streak</span></div>
+                <div><strong>7 / 8</strong><span>Games Played</span></div>
+              </div>
+            </div>
+
+            <ul class="room-list" id="kc7List">
+              <li class="room-item"><span class="room-name">VirusTotal Fundamentals</span><span class="room-meta">43/43 · Rank #2,282</span></li>
+              <li class="room-item"><span class="room-name">KQL 101: Kusto Query Language</span><span class="room-meta">30/30 · Rank #3,637</span></li>
+              <li class="room-item"><span class="room-name">A Scandal in Valdoria</span><span class="room-meta">80/80 · 2,430 pts</span></li>
+              <li class="room-item"><span class="room-name">CloutHaus: Compromise Investigation</span><span class="room-meta">34/34 · 1,170 pts</span></li>
+              <li class="room-item"><span class="room-name">A Rap Beef: Intro to Investigations</span><span class="room-meta">35/35 · 950 pts</span></li>
+              <li class="room-item"><span class="room-name">DAILY7 Live Challenges</span><span class="room-meta">Best Rank #1,499</span></li>
+            </ul>
+          </article>
+
+          <!-- TryHackMe -->
+          <article class="lab-card" id="thmCard">
+            <div class="lab-header">
+              <div>
+                <div class="lab-brand">TryHackMe</div>
+                <div class="lab-handle" id="thmHandle">@zerotw02 · 0x3 Pathfinder · Silver League</div>
+              </div>
+              <a class="btn btn-secondary btn-sm" id="thmVerifyLink" href="https://tryhackme.com/p/zerotw02" target="_blank" rel="noopener">Verify Profile</a>
+            </div>
+
+            <div class="lab-stats" id="thmStats">
+              <div class="lab-stat"><strong>Top 30%</strong><span>Ranking</span></div>
+              <div class="lab-stat"><strong>11</strong><span>Rooms Done</span></div>
+              <div class="lab-stat"><strong>202</strong><span>2026 Events</span></div>
+              <div class="lab-stat"><strong>8 days</strong><span>Best Streak</span></div>
+            </div>
+
+            <div class="thm-badge-wrap">
+              <div class="thm-badge-label">
+                <span>TryHackMe Verified Badge Card</span>
+                <span class="mono" style="color:var(--accent-2);font-size:0.68rem;">Daily synced</span>
+              </div>
+              <a class="thm-custom-badge" href="https://tryhackme.com/p/zerotw02" target="_blank" rel="noopener" aria-label="Open TryHackMe profile for zerotw02">
+                <div class="thm-badge-emblem" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L4 5.5v5.5c0 5.1 3.4 9.7 8 11 4.6-1.3 8-5.9 8-11V5.5L12 2z"/>
+                    <path d="M9 12l2 2 4-4"/>
+                  </svg>
+                </div>
+                <div class="thm-badge-info">
+                  <div class="thm-badge-name" id="thmBadgeName">zerotw02 <span class="thm-badge-league" id="thmBadgeLeague">Silver</span></div>
+                  <div class="thm-badge-rank" id="thmBadgeRank">0x3 Pathfinder · Top 30% · 11 Rooms</div>
+                </div>
+                <div class="thm-badge-cta">↗</div>
+              </a>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-label">
+                <span>Featured Streak Badges Earned</span>
+                <span id="thmStreakBadges">3-Day &amp; 7-Day Streak</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" id="thmProgressFill" style="width:100%;"></div></div>
+            </div>
+
+            <ul class="room-list" id="thmList">
+              <li class="room-item"><span class="room-name">Windows Threat Detection 1</span><span class="badge badge-amber">Medium</span></li>
+              <li class="room-item"><span class="room-name">Linux Threat Detection 1</span><span class="badge badge-amber">Medium</span></li>
+              <li class="room-item"><span class="room-name">Windows Logging for SOC</span><span class="badge badge-green">Easy · 60m</span></li>
+              <li class="room-item"><span class="room-name">Linux Logging for SOC</span><span class="badge badge-green">Easy · 45m</span></li>
+              <li class="room-item"><span class="room-name">Network Traffic Basics</span><span class="badge badge-green">Easy · 60m</span></li>
+              <li class="room-item"><span class="room-name">Pyramid Of Pain &amp; Analyst Intro</span><span class="badge badge-green">Completed</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience, Education & Certifications -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Track Record</div>
+            <h2>Experience, Education &amp; Credentials</h2>
+            <p class="section-desc">Enterprise infrastructure operations paired with structured analytics training and verified credentials.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="timeline">
+            <article class="tl-item">
+              <div class="tl-head">
+                <h3 class="tl-role">Data Analytics with AI Intern</h3>
+                <span class="tl-date">Aug 2026 – Sep 2026</span>
+              </div>
+              <div class="tl-org">IBM SkillsBuild &amp; AICTE · 6-Week Program</div>
+              <ul class="tl-bullets">
+                <li>Analyzed large operational datasets using <strong>Python and SQL</strong> to surface anomalies, outliers, and irregular behavioral patterns applicable to SOC triage.</li>
+                <li>Delivered an end-to-end predictive modeling notebook (<strong>IBM-SkillsBuild-Housing-AI-Prediction</strong>) covering preprocessing, evaluation metrics, and clean documentation.</li>
+              </ul>
+            </article>
+
+            <article class="tl-item">
+              <div class="tl-head">
+                <h3 class="tl-role">Customer Support Engineer — Infrastructure Diagnostics &amp; Log Analysis</h3>
+                <span class="tl-date">15 Mar 2024 – 6 Jun 2026</span>
+              </div>
+              <div class="tl-org">Foresight Innovations Pvt Ltd (in support of NCR Atleos)</div>
+              <ul class="tl-bullets">
+                <li>Led root-cause incident investigations, network/runtime telemetry checks, and multi-server log diagnostics across <strong>100+ global enterprise accounts</strong> under strict SLA targets.</li>
+                <li>Queried enterprise <strong>Oracle SQL</strong> databases and parsed server logs to isolate abnormal activity, latency spikes, and system integrity anomalies.</li>
+                <li>Collaborated with engineering and DBA teams to document reproducible log evidence and incident timelines, <strong>reducing escalation triage cycles by 25%</strong>.</li>
+              </ul>
+            </article>
+
+            <article class="tl-item">
+              <div class="tl-head">
+                <h3 class="tl-role">B.E. in Computer Science &amp; Engineering</h3>
+                <span class="tl-date">2022 – 2026</span>
+              </div>
+              <div class="tl-org">Sant Gadge Baba Amravati University (SGBAU), Amravati, Maharashtra</div>
+              <ul class="tl-bullets">
+                <li><strong>Core Coursework:</strong> Network Technologies, Operating Systems, Database Management Systems (DBMS), Data Structures &amp; Algorithms.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="cert-panel">
+            <div class="cert-card">
+              <h3>Networking Basics</h3>
+              <div class="cert-org">Cisco Networking Academy</div>
+              <div class="cert-foot"><span>Issued Nov 2026</span><span class="badge badge-green">Verified</span></div>
+            </div>
+            <div class="cert-card">
+              <h3>Data Analytics with AI Internship Program</h3>
+              <div class="cert-org">IBM SkillsBuild &amp; AICTE</div>
+              <div class="cert-foot">
+                <span>Sep 2026 · ID: IBMACBHDAI0651</span>
+                <button class="copy-inline" type="button" data-copy="IBMACBHDAI0651" data-label="Credential ID copied">Copy ID</button>
+              </div>
+            </div>
+            <div class="cert-card">
+              <h3>SQL Basics for Beginners</h3>
+              <div class="cert-org">Saint Louis University / Excelerate</div>
+              <div class="cert-foot"><span>Issued Aug 2026</span><span class="badge badge-green">Verified</span></div>
+            </div>
+            <div class="cert-card">
+              <h3>Application Packet</h3>
+              <div class="cert-org">Ready-to-send 1-page ATS resume &amp; customizable cover letter matching this portfolio.</div>
+              <div style="display:flex;gap:0.55rem;margin-top:0.85rem;flex-wrap:wrap;">
+                <a class="btn btn-primary btn-sm" href="assets/Sanskar_Muneshwar_SOC_Analyst_Resume.pdf" download>Resume PDF</a>
+                <a class="btn btn-secondary btn-sm" href="cover-letter/Sanskar_Muneshwar_Universal_Cover_Letter.pdf" target="_blank" rel="noopener">Cover Letter PDF</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Matrix -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Technical Arsenal</div>
+            <h2>Tools, Protocols &amp; Security Stack</h2>
+            <p class="section-desc">Focused on practical SIEM triage, packet analysis, threat intelligence enrichment, and Python detection automation.</p>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3><span class="skill-dot"></span>SIEM, SOC &amp; Threat Intelligence</h3>
+            <div class="pill-cloud">
+              <span class="skill-pill highlight">Splunk</span>
+              <span class="skill-pill highlight">Microsoft Sentinel</span>
+              <span class="skill-pill highlight">Wazuh</span>
+              <span class="skill-pill highlight">KQL</span>
+              <span class="skill-pill highlight">VirusTotal API</span>
+              <span class="skill-pill highlight">AbuseIPDB</span>
+              <span class="skill-pill">Windows Event Viewer</span>
+              <span class="skill-pill">Alert Triage (L1/L2)</span>
+              <span class="skill-pill">IoC Enrichment</span>
+              <span class="skill-pill">Root-Cause Analysis</span>
+              <span class="skill-pill">SOAR Automation</span>
+              <span class="skill-pill">CSPM / CIS Benchmarks</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <h3><span class="skill-dot green"></span>Network Security &amp; Inspection</h3>
+            <div class="pill-cloud">
+              <span class="skill-pill highlight">Wireshark</span>
+              <span class="skill-pill highlight">Nmap</span>
+              <span class="skill-pill">TCP/IP</span>
+              <span class="skill-pill">IPv4 / IPv6</span>
+              <span class="skill-pill">DNS</span>
+              <span class="skill-pill">HTTP / HTTPS</span>
+              <span class="skill-pill">Routing &amp; Switching</span>
+              <span class="skill-pill">NetFlow</span>
+              <span class="skill-pill">Syslog</span>
+              <span class="skill-pill">Burp Suite</span>
+              <span class="skill-pill">Perimeter Containment</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <h3><span class="skill-dot amber"></span>Scripting, Log Pipelines &amp; Data</h3>
+            <div class="pill-cloud">
+              <span class="skill-pill highlight">Python</span>
+              <span class="skill-pill highlight">Oracle SQL</span>
+              <span class="skill-pill highlight">Apache Kafka (KRaft)</span>
+              <span class="skill-pill">MongoDB</span>
+              <span class="skill-pill">MySQL</span>
+              <span class="skill-pill">Docker</span>
+              <span class="skill-pill">Linux Shell</span>
+              <span class="skill-pill">REST APIs</span>
+              <span class="skill-pill">ChatOps Webhooks</span>
+              <span class="skill-pill">Pandas / Scikit-Learn</span>
+              <span class="skill-pill">Tableau Public</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <h3><span class="skill-dot"></span>Core Foundations &amp; Frameworks</h3>
+            <div class="pill-cloud">
+              <span class="skill-pill">Operating Systems</span>
+              <span class="skill-pill">DBMS</span>
+              <span class="skill-pill">DSA</span>
+              <span class="skill-pill">Pyramid of Pain</span>
+              <span class="skill-pill">Behavioral Anomaly Detection</span>
+              <span class="skill-pill">Brute-Force Detection</span>
+              <span class="skill-pill">Exfiltration Monitoring</span>
+              <span class="skill-pill">SLA Incident Handling</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <div class="eyebrow">Let's Connect</div>
+            <h2>Ready for Your Next SOC / Security Analyst</h2>
+            <p>Based in Maharashtra, India and open to remote, hybrid, or on-site roles in <strong>SOC Operations (L1/L2)</strong>, <strong>Cybersecurity Analysis</strong>, and <strong>Detection Engineering</strong>.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="mailto:sanskarmuneshwar2004@gmail.com">Email Me</a>
+            <button class="btn btn-secondary" type="button" data-copy="sanskarmuneshwar2004@gmail.com" data-label="Email address copied">Copy Email</button>
+            <button class="btn btn-secondary" type="button" data-copy="+91-7058431760" data-label="Phone number copied">Copy Phone</button>
+            <a class="btn btn-secondary" href="assets/Sanskar_Muneshwar_SOC_Analyst_Resume.pdf" download>Download Resume</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Sanskar D. Muneshwar · Built for clarity, speed, and verified security engineering.</span>
+      <div class="footer-links">
+        <a href="https://github.com/sanskar00-debug" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/sanskar-muneshwar" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://tryhackme.com/p/zerotw02" target="_blank" rel="noopener">TryHackMe</a>
+        <a href="https://kc7cyber.com/profile/Zero-two02" target="_blank" rel="noopener">KC7 Cyber</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow" id="modalCategory">CASE STUDY</div>
+          <h3 id="modalTitle">Project Title</h3>
+        </div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
