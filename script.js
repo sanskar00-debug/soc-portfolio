@@ -230,6 +230,37 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => copyText(btn.dataset.copy, btn.dataset.label));
   });
 
+  /* Smart Email Me modal (avoids dead mailto: clicks when no desktop mail app is set) */
+  const emailMeBtn = document.getElementById("emailMeBtn");
+  if (emailMeBtn) {
+    emailMeBtn.addEventListener("click", () => {
+      const email = "sanskarmuneshwar2004@gmail.com";
+      const subject = encodeURIComponent("SOC / Cybersecurity Analyst Opportunity");
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}`;
+      const mailtoUrl = `mailto:${email}?subject=${subject}`;
+      modalCat.textContent = "DIRECT CONTACT";
+      modalTitle.textContent = "Get in Touch";
+      modalContent.innerHTML = `
+        <div class="modal-section">
+          <h4>Email Address</h4>
+          <p class="mono" style="color:var(--text);font-size:0.98rem;">${email}</p>
+        </div>
+        <div class="modal-section">
+          <h4>Choose how to send your message</h4>
+          <p>Some browsers ignore <code>mailto:</code> links if no desktop mail app is configured. Pick whichever option works best for you:</p>
+        </div>
+        <div class="modal-actions">
+          <a class="btn btn-primary btn-sm" href="${gmailUrl}" target="_blank" rel="noopener">Open in Gmail Web</a>
+          <a class="btn btn-secondary btn-sm" href="${mailtoUrl}">Open Mail App</a>
+          <button class="btn btn-secondary btn-sm" type="button" id="modalCopyEmail">Copy Email</button>
+        </div>
+      `;
+      const copyBtn = document.getElementById("modalCopyEmail");
+      if (copyBtn) copyBtn.addEventListener("click", () => copyText(email, "Email address copied"));
+      backdrop.classList.add("open");
+    });
+  }
+
   /* Interactive Console tabs */
   let activeConsoleKey = "soar";
   const consoleBody = document.getElementById("consoleBody");
