@@ -1,6 +1,6 @@
 {
   "githubUsername": "sanskar00-debug",
-  "githubRepoCount": 24,
+  "githubRepoCount": 25,
   "projects": [
     {
       "id": "soar",
@@ -11,7 +11,12 @@
       "title": "Security SOAR Playbook Engine",
       "summary": "Decoupled incident response runner enriching adversary IPs via VirusTotal API (with simulation fallback), executing perimeter IP containment playbooks, and sending ChatOps incident cards.",
       "impact": "Zero-trust .env secrets · Automated containment",
-      "tags": ["VirusTotal API", "ChatOps", "JSON Schema", "REST API"],
+      "tags": [
+        "VirusTotal API",
+        "ChatOps",
+        "JSON Schema",
+        "REST API"
+      ],
       "primaryLabel": "Case Study",
       "ctaLabel": "GitHub",
       "ctaUrl": "https://github.com/sanskar00-debug/security_soar_playbook_engine",
@@ -36,7 +41,12 @@
       "title": "Real-Time Log Stream & Ingestion Pipeline",
       "summary": "Event-driven Apache Kafka (KRaft) + MongoDB telemetry pipeline sanitizing multi-server firewall feeds and running real-time brute-force (≥5 failed logins) and exfiltration (>400 MB) detection rules.",
       "impact": "20% lower target query latency",
-      "tags": ["Apache Kafka", "MongoDB", "Docker", "Linux"],
+      "tags": [
+        "Apache Kafka",
+        "MongoDB",
+        "Docker",
+        "Linux"
+      ],
       "primaryLabel": "Case Study",
       "ctaLabel": "GitHub",
       "ctaUrl": "https://github.com/sanskar00-debug/realtime-logstream-ingestion-pipeline",
@@ -61,7 +71,12 @@
       "title": "Security Telemetry Anomaly Engine",
       "summary": "Unsupervised K-Means clustering pipeline with Z-score StandardScaler normalization isolating brute-force and high-volume exfiltration sessions without labeled attack signatures.",
       "impact": "Exports SIEM-ready alert CSVs",
-      "tags": ["K-Means", "StandardScaler", "Pandas", "Python"],
+      "tags": [
+        "K-Means",
+        "StandardScaler",
+        "Pandas",
+        "Python"
+      ],
       "primaryLabel": "Case Study",
       "ctaLabel": "GitHub",
       "ctaUrl": "https://github.com/sanskar00-debug/security-telemetry-anomaly-engine",
@@ -86,7 +101,12 @@
       "title": "Cloud Security Posture Engine (CSPM)",
       "summary": "Declarative compliance auditing engine checking cloud storage exposure/encryption, unrestricted ingress ports, and IAM MFA/key lifecycles, exporting normalized drift CSV matrices.",
       "impact": "3-domain automated CIS drift audits",
-      "tags": ["CSPM", "CIS Controls", "JSON Rules", "Python"],
+      "tags": [
+        "CSPM",
+        "CIS Controls",
+        "JSON Rules",
+        "Python"
+      ],
       "primaryLabel": "Case Study",
       "ctaLabel": "GitHub",
       "ctaUrl": "https://github.com/sanskar00-debug/cloud-security-posture-engine",
@@ -111,7 +131,12 @@
       "title": "Cisco Network Telemetry Monitor",
       "summary": "Interactive enterprise telemetry dashboard monitoring NetFlow and syslog events across firewalls, core routers, and edge switches to flag packet-drop spikes and regional threat clusters.",
       "impact": "6,400+ simulated network transactions",
-      "tags": ["NetFlow", "Syslog", "Tableau", "SQL"],
+      "tags": [
+        "NetFlow",
+        "Syslog",
+        "Tableau",
+        "SQL"
+      ],
       "primaryLabel": "Case Study",
       "ctaLabel": "Live Demo",
       "ctaUrl": "https://public.tableau.com/views/Book1_17925810876030/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link",
@@ -137,7 +162,11 @@
       "title": "AI-Powered Opportunity Analytics",
       "summary": "Python data pipeline and dashboard evaluating registration patterns, engagement milestones, and geographic distributions across academic opportunity cohorts.",
       "impact": "8,500+ records processed · 1 GitHub Star",
-      "tags": ["Python", "Pandas", "Analytics"],
+      "tags": [
+        "Python",
+        "Pandas",
+        "Analytics"
+      ],
       "primaryLabel": "Details",
       "ctaLabel": "GitHub",
       "ctaUrl": "https://github.com/sanskar00-debug/AI-Powered-Data-Analysis-Team-15",
@@ -161,7 +190,11 @@
       "title": "Multi-Stage AI Executive Brief System",
       "summary": "3-stage prompt chain built with Streamlit, LangChain, and Gemini API converting unstructured industry reports into structured executive briefs with strict data-integrity checks.",
       "impact": "Automated report synthesis & validation",
-      "tags": ["LangChain", "Gemini API", "Streamlit"],
+      "tags": [
+        "LangChain",
+        "Gemini API",
+        "Streamlit"
+      ],
       "primaryLabel": "Details",
       "ctaLabel": "GitHub",
       "ctaUrl": "https://github.com/sanskar00-debug/Multi-Stage-AI-Productivity-System",
@@ -185,7 +218,11 @@
       "title": "EcoRoute AI — Predictive Route Optimizer",
       "summary": "Data-driven municipal fleet optimizer using real-time IoT sensor telemetry and predictive routing to replace static waste-collection schedules.",
       "impact": "Up to 30% projected emissions reduction",
-      "tags": ["IoT Data", "Python", "Optimization"],
+      "tags": [
+        "IoT Data",
+        "Python",
+        "Optimization"
+      ],
       "primaryLabel": "Details",
       "ctaLabel": "GitHub",
       "ctaUrl": "https://github.com/sanskar00-debug/EcoRoute-AI",
