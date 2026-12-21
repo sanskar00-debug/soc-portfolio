@@ -454,6 +454,9 @@ document.addEventListener("DOMContentLoaded", () => {
         setText("kc7Handle", `@${kc7.handle} · Level ${kc7.level} · ${kc7.title}`);
         if (kc7.hoursPlayed) setText("kc7Hours", `${kc7.hoursPlayed} hrs`);
         if (kc7.streakDays !== undefined) setText("kc7Streak", `${kc7.streakDays} days`);
+        if (kc7.gamesPlayed !== undefined && kc7.gamesTotal !== undefined) {
+          setText("kc7Games", `${kc7.gamesPlayed} / ${kc7.gamesTotal}`);
+        }
         const kc7Verify = document.getElementById("kc7VerifyLink");
         if (kc7Verify && kc7.profileUrl) kc7Verify.href = kc7.profileUrl;
 
