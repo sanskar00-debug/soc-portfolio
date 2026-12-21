@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-20",
+  "lastUpdated": "2026-12-21",
   "kc7": {
     "platform": "KC7 Cyber",
     "handle": "Zero-two02",
@@ -18,12 +18,36 @@
       "total": 7
     },
     "investigations": [
-      { "name": "VirusTotal Fundamentals", "meta": "43/43 · Rank #2,282", "tone": "mono" },
-      { "name": "KQL 101: Kusto Query Language", "meta": "30/30 · Rank #3,637", "tone": "mono" },
-      { "name": "A Scandal in Valdoria", "meta": "80/80 · 2,430 pts", "tone": "mono" },
-      { "name": "CloutHaus: Compromise Investigation", "meta": "34/34 · 1,170 pts", "tone": "mono" },
-      { "name": "A Rap Beef: Intro to Investigations", "meta": "35/35 · 950 pts", "tone": "mono" },
-      { "name": "DAILY7 Live Challenges", "meta": "Best Rank #1,499", "tone": "mono" }
+      {
+        "name": "VirusTotal Fundamentals",
+        "meta": "43/43 · Rank #2,282",
+        "tone": "mono"
+      },
+      {
+        "name": "KQL 101: Kusto Query Language",
+        "meta": "30/30 · Rank #3,637",
+        "tone": "mono"
+      },
+      {
+        "name": "A Scandal in Valdoria",
+        "meta": "80/80 · 2,430 pts",
+        "tone": "mono"
+      },
+      {
+        "name": "CloutHaus: Compromise Investigation",
+        "meta": "34/34 · 1,170 pts",
+        "tone": "mono"
+      },
+      {
+        "name": "A Rap Beef: Intro to Investigations",
+        "meta": "35/35 · 950 pts",
+        "tone": "mono"
+      },
+      {
+        "name": "DAILY7 Live Challenges",
+        "meta": "Best Rank #1,499",
+        "tone": "mono"
+      }
     ]
   },
   "tryhackme": {
@@ -41,12 +65,36 @@
     "streakBadges": "3-Day & 7-Day Streak",
     "progressPercent": 100,
     "rooms": [
-      { "name": "Windows Threat Detection 1", "meta": "Medium", "tone": "amber" },
-      { "name": "Linux Threat Detection 1", "meta": "Medium", "tone": "amber" },
-      { "name": "Windows Logging for SOC", "meta": "Easy · 60m", "tone": "green" },
-      { "name": "Linux Logging for SOC", "meta": "Easy · 45m", "tone": "green" },
-      { "name": "Network Traffic Basics", "meta": "Easy · 60m", "tone": "green" },
-      { "name": "Pyramid Of Pain & Analyst Intro", "meta": "Completed", "tone": "green" }
+      {
+        "name": "Windows Threat Detection 1",
+        "meta": "Medium",
+        "tone": "amber"
+      },
+      {
+        "name": "Linux Threat Detection 1",
+        "meta": "Medium",
+        "tone": "amber"
+      },
+      {
+        "name": "Windows Logging for SOC",
+        "meta": "Easy · 60m",
+        "tone": "green"
+      },
+      {
+        "name": "Linux Logging for SOC",
+        "meta": "Easy · 45m",
+        "tone": "green"
+      },
+      {
+        "name": "Network Traffic Basics",
+        "meta": "Easy · 60m",
+        "tone": "green"
+      },
+      {
+        "name": "Pyramid Of Pain & Analyst Intro",
+        "meta": "Completed",
+        "tone": "green"
+      }
     ]
   }
 }
