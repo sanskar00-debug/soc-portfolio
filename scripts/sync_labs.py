@@ -86,9 +86,18 @@ def parse_kc7_text(text: str, kc7: dict) -> bool:
 
 
 def parse_thm_text(text: str, thm: dict) -> bool:
-    """Extract key public stats from rendered TryHackMe profile text."""
+    """Extract key public stats from rendered TryHackMe profile innerText.
+
+    TryHackMe concatenates numbers directly before labels in innerText, e.g.:
+      "Top 30%Ranking"
+      "9Highest streak"
+      "SilverHighest league"
+      "223 events in the last year"
+    """
     changed = False
-    top_match = re.search(r"(Top\s+\d+%)", text, re.IGNORECASE)
+
+    # Ranking: e.g. "Top 30%Ranking" or "Top 12%"
+    top_match = re.search(r"(Top\s+\d+%)(?:\s*Ranking)?", text, re.IGNORECASE)
     if top_match:
         val = top_match.group(1).title()
         if thm.get("ranking") != val:
@@ -96,15 +105,12 @@ def parse_thm_text(text: str, thm: dict) -> bool:
             changed = True
             print(f"[OK] THM ranking updated -> {val}")
 
-    rooms_match = re.search(r"(\d+)\s*completed\s*rooms|completed\s*rooms?\s*[:\-]?\s*(\d+)", text, re.IGNORECASE)
-    if rooms_match:
-        val = int(rooms_match.group(1) or rooms_match.group(2))
-        if val > 0 and thm.get("roomsCompleted") != val:
-            thm["roomsCompleted"] = val
-            changed = True
-            print(f"[OK] THM roomsCompleted updated -> {val}")
-
-    streak_match = re.search(r"(\d+)\s*days?\s*(?:highest\s*)?streak|highest\s*streak\s*[:\-]?\s*(\d+)", text, re.IGNORECASE)
+    # Highest streak: e.g. "9Highest streak" or "9 days highest streak"
+    streak_match = re.search(
+        r"(\d+)\s*(?:days?\s*)?Highest\s*streak|Highest\s*streak\s*[:\-]?\s*(\d+)",
+        text,
+        re.IGNORECASE,
+    )
     if streak_match:
         val = int(streak_match.group(1) or streak_match.group(2))
         if val > 0 and thm.get("bestStreakDays") != val:
@@ -112,7 +118,77 @@ def parse_thm_text(text: str, thm: dict) -> bool:
             changed = True
             print(f"[OK] THM bestStreakDays updated -> {val}")
 
+    # Yearly events: e.g. "223 events in the last year"
+    events_match = re.search(r"([\d,]+)\s+events\s+in\s+the\s+last\s+year", text, re.IGNORECASE)
+    if events_match:
+        val = int(events_match.group(1).replace(",", ""))
+        if val > 0 and thm.get("yearlyEvents") != val:
+            thm["yearlyEvents"] = val
+            changed = True
+            print(f"[OK] THM yearlyEvents updated -> {val}")
+
+    # League: e.g. "SilverHighest league"
+    league_match = re.search(r"(Bronze|Silver|Gold|Platinum|Diamond|Sapphire|Ruby|Onyx)\s*Highest\s*league", text, re.IGNORECASE)
+    if league_match:
+        val = f"{league_match.group(1).title()} League"
+        if thm.get("league") != val:
+            thm["league"] = val
+            changed = True
+            print(f"[OK] THM league updated -> {val}")
+
+    # Rank title: e.g. "0x3 Pathfinder"
+    rank_title_match = re.search(r"(0x[0-9a-fA-F]+\s+[A-Za-z]+)", text)
+    if rank_title_match:
+        val = rank_title_match.group(1).strip()
+        if thm.get("rankTitle") != val:
+            thm["rankTitle"] = val
+            changed = True
+            print(f"[OK] THM rankTitle updated -> {val}")
+
     return changed
+
+
+def count_thm_completed_rooms(page, thm: dict) -> bool:
+    """Click TryHackMe's 'Show all' button in the Rooms section and count every unique room."""
+    try:
+        # Locate the "Show all" button near Rooms / Completed
+        show_all = page.locator("button:has-text('Show all'), a:has-text('Show all')").first
+        if show_all.count() == 0:
+            print("[INFO] THM 'Show all' rooms button not found.")
+            return False
+
+        show_all.scroll_into_view_if_needed()
+        show_all.click(timeout=10000)
+        page.wait_for_timeout(1500)
+
+        seen_hrefs: set[str] = set()
+        for page_idx in range(1, 25):  # safe upper bound
+            # Collect room links inside dialog/modal first; fallback to full page if no role=dialog
+            dialog = page.locator("[role='dialog']").first
+            scope = dialog if dialog.count() > 0 else page
+            hrefs = scope.eval_on_selector_all(
+                "a[href*='/room/']",
+                "els => els.map(e => e.getAttribute('href') || '').filter(Boolean)",
+            )
+            before = len(seen_hrefs)
+            for h in hrefs:
+                seen_hrefs.add(h.split("?")[0].rstrip("/"))
+
+            next_btn = scope.locator("button:has-text('Next')").first
+            if next_btn.count() == 0 or not next_btn.is_enabled() or (page_idx > 1 and len(seen_hrefs) == before):
+                break
+            next_btn.click(timeout=8000)
+            page.wait_for_timeout(1200)
+
+        total = len(seen_hrefs)
+        print(f"[INFO] THM completed rooms counted from modal: {total}")
+        if total > 0 and thm.get("roomsCompleted") != total:
+            thm["roomsCompleted"] = total
+            print(f"[OK] THM roomsCompleted updated -> {total}")
+            return True
+    except Exception as exc:
+        print(f"[WARN] THM modal room count skipped safely: {exc}")
+    return False
 
 
 def sync_browser_profiles(labs: dict) -> bool:
@@ -127,24 +203,37 @@ def sync_browser_profiles(labs: dict) -> bool:
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         context = browser.new_context(
-            user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
+            user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+            viewport={"width": 1280, "height": 900},
         )
         page = context.new_page()
 
-        for label, url, parser, section in (
-            ("KC7 Cyber", KC7_PROFILE_URL, parse_kc7_text, labs.setdefault("kc7", {})),
-            ("TryHackMe", THM_PROFILE_URL, parse_thm_text, labs.setdefault("tryhackme", {})),
-        ):
-            try:
-                page.goto(url, wait_until="networkidle", timeout=35000)
-                page.wait_for_timeout(2500)
-                body_text = page.inner_text("body")
-                if parser(body_text, section):
-                    changed = True
-                else:
-                    print(f"[INFO] {label}: no stat changes detected.")
-            except Exception as exc:
-                print(f"[WARN] {label} sync skipped safely: {exc}")
+        # 1. KC7 Cyber
+        try:
+            page.goto(KC7_PROFILE_URL, wait_until="networkidle", timeout=35000)
+            page.wait_for_timeout(2500)
+            kc7_text = page.inner_text("body")
+            print(f"[INFO] KC7 body length: {len(kc7_text)}")
+            if parse_kc7_text(kc7_text, labs.setdefault("kc7", {})):
+                changed = True
+            else:
+                print("[INFO] KC7 Cyber: no stat changes detected.")
+        except Exception as exc:
+            print(f"[WARN] KC7 Cyber sync skipped safely: {exc}")
+
+        # 2. TryHackMe
+        try:
+            page.goto(THM_PROFILE_URL, wait_until="networkidle", timeout=35000)
+            page.wait_for_timeout(3000)
+            thm_text = page.inner_text("body")
+            print(f"[INFO] THM body length: {len(thm_text)}")
+            thm = labs.setdefault("tryhackme", {})
+            if parse_thm_text(thm_text, thm):
+                changed = True
+            if count_thm_completed_rooms(page, thm):
+                changed = True
+        except Exception as exc:
+            print(f"[WARN] TryHackMe sync skipped safely: {exc}")
 
         browser.close()
     return changed
@@ -158,7 +247,7 @@ def main() -> int:
     labs_changed = sync_browser_profiles(labs)
     projects_changed = sync_github_repo_count(projects)
 
-    # Refresh lastUpdated whenever a sync completes cleanly (keeps daily heartbeat accurate)
+    # Save whenever stats change OR daily heartbeat rolls over
     if labs_changed or labs.get("lastUpdated") != today:
         labs["lastUpdated"] = today
         save_json(LABS_PATH, labs)

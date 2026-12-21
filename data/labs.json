@@ -59,12 +59,17 @@
     "userPublicId": "6ac09917833aad7bfb54f328",
     "badgeIframeUrl": "https://tryhackme.com/api/v2/badges/public-profile?userPublicId=6ac09917833aad7bfb54f328",
     "ranking": "Top 30%",
-    "roomsCompleted": 11,
-    "yearlyEvents": 202,
-    "bestStreakDays": 8,
+    "roomsCompleted": 12,
+    "yearlyEvents": 223,
+    "bestStreakDays": 9,
     "streakBadges": "3-Day & 7-Day Streak",
     "progressPercent": 100,
     "rooms": [
+      {
+        "name": "Introduction to SIEM",
+        "meta": "Easy · 120m",
+        "tone": "green"
+      },
       {
         "name": "Windows Threat Detection 1",
         "meta": "Medium",
@@ -88,11 +93,6 @@
       {
         "name": "Network Traffic Basics",
         "meta": "Easy · 60m",
-        "tone": "green"
-      },
-      {
-        "name": "Pyramid Of Pain & Analyst Intro",
-        "meta": "Completed",
         "tone": "green"
       }
     ]
