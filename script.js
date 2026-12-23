@@ -177,10 +177,9 @@ document.addEventListener("DOMContentLoaded", () => {
     toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
   };
 
-  const copyText = async (text, label) => {
+  const copyText = async (text, label, triggerBtn) => {
     try {
       await navigator.clipboard.writeText(text);
-      showToast(label || "Copied to clipboard");
     } catch {
       const ta = document.createElement("textarea");
       ta.value = text;
@@ -188,12 +187,50 @@ document.addEventListener("DOMContentLoaded", () => {
       ta.select();
       document.execCommand("copy");
       ta.remove();
-      showToast(label || "Copied to clipboard");
+    }
+    showToast(label || "Copied to clipboard");
+    if (triggerBtn) {
+      const orig = triggerBtn.dataset.origLabel || triggerBtn.textContent;
+      triggerBtn.dataset.origLabel = orig;
+      triggerBtn.textContent = "Copied ✓";
+      setTimeout(() => { triggerBtn.textContent = orig; }, 1600);
     }
   };
 
   document.querySelectorAll("[data-copy]").forEach(btn => {
-    btn.addEventListener("click", () => copyText(btn.dataset.copy, btn.dataset.label));
+    btn.addEventListener("click", () => copyText(btn.dataset.copy, btn.dataset.label, btn));
+  });
+
+  /* Accessible Modal Helpers (hidden/aria-hidden + focus save/restore) */
+  const backdrop = document.getElementById("modalBackdrop");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalCat = document.getElementById("modalCategory");
+  const modalContent = document.getElementById("modalContent");
+  const modalCloseBtn = document.getElementById("modalClose");
+  let lastFocusedEl = null;
+
+  const openModal = () => {
+    lastFocusedEl = document.activeElement;
+    backdrop.hidden = false;
+    backdrop.setAttribute("aria-hidden", "false");
+    backdrop.classList.add("open");
+    if (modalCloseBtn) modalCloseBtn.focus();
+  };
+
+  const closeModal = () => {
+    backdrop.classList.remove("open");
+    backdrop.setAttribute("aria-hidden", "true");
+    backdrop.hidden = true;
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+    }
+    lastFocusedEl = null;
+  };
+
+  if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeModal);
+  backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && backdrop.classList.contains("open")) closeModal();
   });
 
   /* Smart Email Me modal (avoids dead mailto: clicks when no desktop mail app is set) */
@@ -201,7 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (emailMeBtn) {
     emailMeBtn.addEventListener("click", () => {
       const email = "sanskarmuneshwar2004@gmail.com";
-      const subject = encodeURIComponent("SOC / Cybersecurity Analyst Opportunity");
+      const subject = encodeURIComponent("Junior / L1 SOC Analyst Opportunity");
       const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}`;
       const mailtoUrl = `mailto:${email}?subject=${subject}`;
       modalCat.textContent = "DIRECT CONTACT";
@@ -213,7 +250,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         <div class="modal-section">
           <h4>Choose how to send your message</h4>
-          <p>Some browsers ignore <code>mailto:</code> links if no desktop mail app is configured. Pick whichever option works best for you:</p>
+          <p>Pick whichever option works best on your device:</p>
         </div>
         <div class="modal-actions">
           <a class="btn btn-primary btn-sm" href="${gmailUrl}" target="_blank" rel="noopener">Open in Gmail Web</a>
@@ -222,8 +259,8 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       `;
       const copyBtn = document.getElementById("modalCopyEmail");
-      if (copyBtn) copyBtn.addEventListener("click", () => copyText(email, "Email address copied"));
-      backdrop.classList.add("open");
+      if (copyBtn) copyBtn.addEventListener("click", () => copyText(email, "Email address copied", copyBtn));
+      openModal();
     });
   }
 
@@ -248,8 +285,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".console-tab").forEach(tab => {
     tab.addEventListener("click", () => renderConsole(tab.dataset.console));
   });
-  document.getElementById("consoleCopyBtn").addEventListener("click", () => {
-    copyText(CONSOLE_SNIPPETS[activeConsoleKey].raw, "Artifact snippet copied");
+  document.getElementById("consoleCopyBtn").addEventListener("click", (e) => {
+    copyText(CONSOLE_SNIPPETS[activeConsoleKey].raw, "Sample snippet copied", e.currentTarget);
   });
 
   /* Project filtering (queries live DOM so dynamically loaded JSON projects work) */
@@ -265,18 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* Case Study Modal */
-  const backdrop = document.getElementById("modalBackdrop");
-  const modalTitle = document.getElementById("modalTitle");
-  const modalCat = document.getElementById("modalCategory");
-  const modalContent = document.getElementById("modalContent");
-
-  const closeModal = () => backdrop.classList.remove("open");
-  document.getElementById("modalClose").addEventListener("click", closeModal);
-  backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
-
-  /* Interactive Threat Detection Radar blips */
+  /* Interactive Threat Detection Radar blips (click, tap & keyboard) */
   const radarReadout = document.getElementById("radarReadout");
   const openCaseById = (id) => {
     const data = CASE_STUDIES[id];
@@ -304,17 +330,29 @@ document.addEventListener("DOMContentLoaded", () => {
         ${demoBtn}
       </div>
     `;
-    backdrop.classList.add("open");
+    openModal();
   };
 
   document.querySelectorAll("[data-radar-case]").forEach(blip => {
     blip.addEventListener("mouseenter", () => {
       if (radarReadout) radarReadout.textContent = blip.dataset.radarLabel;
     });
+    blip.addEventListener("focus", () => {
+      if (radarReadout) radarReadout.textContent = blip.dataset.radarLabel;
+    });
     blip.addEventListener("mouseleave", () => {
-      if (radarReadout) radarReadout.textContent = "4 signals · Click blip";
+      if (radarReadout) radarReadout.textContent = "4 signals · Tap or click";
+    });
+    blip.addEventListener("blur", () => {
+      if (radarReadout) radarReadout.textContent = "4 signals · Tap or click";
     });
     blip.addEventListener("click", () => openCaseById(blip.dataset.radarCase));
+    blip.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openCaseById(blip.dataset.radarCase);
+      }
+    });
   });
 
   /* Hydrate future projects dynamically from data/projects.json */
@@ -416,7 +454,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (kc7) {
         setText("heroKc7Chip", `KC7 Cyber · ${kc7.globalRank}`);
         setText("kpiKc7Rank", kc7.globalRank);
-        setText("kpiKc7Meta", `${kc7.points} pts · ${kc7.questionsSolved} questions solved`);
+        setText("kpiKc7Meta", `${kc7.points} pts · ${kc7.questionsSolved} investigation questions`);
         setText("kc7Handle", `@${kc7.handle} · Level ${kc7.level} · ${kc7.title}`);
         if (kc7.hoursPlayed) setText("kc7Hours", `${kc7.hoursPlayed} hrs`);
         if (kc7.streakDays !== undefined) setText("kc7Streak", `${kc7.streakDays} days`);

@@ -13,7 +13,7 @@
 
 ---
 
-Focused portfolio built around **2+ years of real SLA-bound log investigation** (Foresight Innovations / NCR Atleos), **5 practical security projects**, and hands-on **KQL threat-hunting labs** — with zero filler and an honest breakdown of production tools vs. lab exposure.
+Portfolio built around **2+ years of SLA-bound log diagnostics** (Foresight Innovations / NCR Atleos), **5 focused security projects**, and **KC7 Cyber** investigation labs.
 
 ### Security Projects
 | Project | Stack | What It Does |

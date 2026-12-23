@@ -25,11 +25,11 @@ At **Foresight Innovations Pvt Ltd** (in support of NCR Atleos), my day-to-day w
 
 To build hands-on security fundamentals ahead of my first full-time SOC role, I have focused on practical labs and small working scripts:
 
-- **Completed KC7 Cyber Security Analyst I Path (7/7 modules):** Ranked **#4,024 globally** with **310 KQL questions solved** (including *Jojo's Hospital* ransomware lab, *KQL 101*, and *VirusTotal Fundamentals* at #2,282), alongside ongoing foundational SOC rooms on TryHackMe.
+- **Completed KC7 Cyber Security Analyst I Path (7/7 modules):** Ranked **#4,024 globally** with **310 investigation questions solved** (including *Jojo's Hospital* ransomware lab, *KQL 101*, and *VirusTotal Fundamentals* at #2,282), alongside ongoing foundational SOC rooms on TryHackMe.
 - **Tier-1 Python Automation:** Built a VirusTotal API lookup and webhook-alert script (with local IP-blocking batch script) plus a CIS-inspired JSON config audit script for mock cloud storage, network, and IAM inventories.
 - **Log Pipeline & Triage Practice:** Built a local Dockerized **Apache Kafka & MongoDB** log-normalization pipeline with brute-force (>=5 failed logins) and high-volume transfer (>400 MB) rules, plus a K-Means clustering lab that exports triage CSV rows.
 
-I am upfront about what is still lab-level today—tools like Splunk, Microsoft Sentinel, Wazuh, and Wireshark are areas I am actively building hands-on depth in—and I am excited to learn your team's playbooks quickly. What draws me to **[Company Name]** is **[one brief line about the company's SOC, MSSP, or security mission]**.
+Alongside my daily Python and SQL work, I am actively building deeper hands-on experience with Splunk, Microsoft Sentinel, Wazuh, and Wireshark. What draws me to **[Company Name]** is **[one brief line about the company's SOC, MSSP, or security mission]**.
 
 I bring calm execution under SLAs, clear documentation for L1-to-L2 handoffs, and the Python/SQL habits to handle real log volume accurately. Thank you for your time—my resume is attached, and my portfolio and repositories are linked below.
 

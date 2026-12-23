@@ -7,7 +7,7 @@ GitHub: https://github.com/sanskar00-debug | KC7 Cyber: https://kc7cyber.com/pro
 ---
 
 ## Summary
-Junior / L1 SOC Analyst candidate with 2+ years of real SLA-bound production log investigation, multi-server troubleshooting, and Oracle SQL diagnostics across 100+ global enterprise accounts at Foresight Innovations (in support of NCR Atleos). Built practical Python alert-automation, Kafka log-ingestion, and cloud config audit scripts. Completed KC7 Cyber's **Security Analyst I** path (7/7 modules, #4,024 global rank, 310 KQL questions solved) and actively deepening SIEM and packet-analysis fundamentals.
+Junior / L1 SOC Analyst candidate with 2+ years of real SLA-bound production log investigation, multi-server troubleshooting, and Oracle SQL diagnostics across 100+ global enterprise accounts at Foresight Innovations (in support of NCR Atleos). Built practical Python alert-automation, Kafka log-ingestion, and cloud config audit scripts. Completed KC7 Cyber's **Security Analyst I** path (7/7 modules, #4,024 global rank, 310 investigation questions solved) and actively deepening SIEM and packet-analysis fundamentals.
 
 ## Technical Skills
 - **Used in Work & Projects:** Oracle SQL, MySQL, Python (pandas, scikit-learn, requests, pymongo), KQL (KC7 Cyber), VirusTotal API, Multi-Server Log Triage, Root-Cause Analysis (RCA), SLA Incident Handling, Linux CLI, Apache Kafka (Docker), MongoDB, JSON / REST APIs, Tableau Public, Git.
@@ -18,8 +18,8 @@ Junior / L1 SOC Analyst candidate with 2+ years of real SLA-bound production log
 
 ### IBM SkillsBuild & AICTE — Data Analytics with AI Intern
 *Aug 2026 – Sep 2026*
-- Completed a 6-week internship analyzing operational datasets in Python and SQL to identify outliers, missing patterns, and irregular records.
-- Documented an end-to-end modeling notebook (`IBM-SkillsBuild-Housing-AI-Prediction`) covering preprocessing, validation metrics, and clean reporting.
+- Completed a 6-week internship analyzing operational datasets in Python and SQL to clean records, identify outliers, and flag irregular patterns.
+- Applied reproducible validation checks and structured reporting workflows across multi-table datasets.
 
 ### Foresight Innovations Pvt Ltd (in support of NCR Atleos) — Customer Support Engineer, Infrastructure Diagnostics & Log Analysis
 *Mar 2024 – Jun 2026*
@@ -40,11 +40,10 @@ Junior / L1 SOC Analyst candidate with 2+ years of real SLA-bound production log
   Interactive Tableau Public dashboard on sample syslog/NetFlow events visualizing packet-drop spikes, device health across firewalls/routers/switches, and regional patterns.
 
 ## Hands-On Labs
-- **KC7 Cyber (`Zero-two02`):** Completed **Security Analyst I (7/7 modules)** | Level 20 | Global Rank **#4,024** | **9,671 pts** | **310 KQL questions solved** | 11 badges | 18.5 hrs active play. Completed *Jojo's Hospital* (61/61), *KQL 101* (30/30, #3,637), *VirusTotal Fundamentals* (43/43, #2,282), *A Scandal in Valdoria* (80/80), and *CloutHaus* (34/34).
+- **KC7 Cyber (`Zero-two02`):** Completed **Security Analyst I (7/7 modules)** | Level 20 | Global Rank **#4,024** | **9,671 pts** | **310 investigation questions solved** | 11 badges | 18.5 hrs active play. Completed *Jojo's Hospital* (61/61), *KQL 101* (30/30, #3,637), *VirusTotal Fundamentals* (43/43, #2,282), *A Scandal in Valdoria* (80/80), and *CloutHaus* (34/34).
 - **TryHackMe (`zerotw02`):** Ongoing foundational practice — 12 rooms completed including *Introduction to SIEM*, *Windows & Linux Threat Detection 1*, *Windows/Linux Logging for SOC*, *Network Traffic Basics*, and *Pyramid of Pain*.
 
 ## Education & Certifications
 - **Bachelor of Engineering (B.E.), Computer Science & Engineering** — SGBAU, Amravati, Maharashtra (2022 – 2026). Coursework: Network Technologies, Operating Systems, DBMS, DSA.
 - **Networking Basics** — Cisco Networking Academy (Nov 2026)
 - **IBM SkillsBuild Data Analytics with AI Internship Program** — IBM & AICTE (Sep 2026) | ID: `IBMACBHDAI0651`
-- **SQL Basics for Beginners** — Saint Louis University / Excelerate (Aug 2026)
