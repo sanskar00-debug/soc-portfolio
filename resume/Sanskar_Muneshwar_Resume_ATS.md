@@ -22,10 +22,10 @@ Junior / L1 SOC Analyst candidate with 2+ years of real SLA-bound production log
 - Applied reproducible validation checks and structured reporting workflows across multi-table datasets.
 
 ### Foresight Innovations Pvt Ltd (in support of NCR Atleos) — Customer Support Engineer, Infrastructure Diagnostics & Log Analysis
-*Mar 2024 – Jun 2026*
+*Mar 2024 – Jun 2026 | Part-time, concurrent with B.E. degree*
 - Performed root-cause incident investigations, runtime/network telemetry checks, and multi-server log diagnostics across **100+ global enterprise accounts** under strict SLA response targets.
 - Queried enterprise **Oracle SQL** databases and parsed server application logs to isolate errors, authentication failures, latency spikes, and system integrity issues before escalation.
-- Partnered with engineering and DBA teams to deliver reproducible log evidence and structured incident timelines, **reducing escalation triage cycles by 25%**.
+- Partnered with engineering and DBA teams to deliver reproducible log evidence and structured incident timelines for faster, clearer escalation handoffs.
 
 ## Security Projects (Labs & Tooling)
 - **SOAR Playbook Script** (`Python, VirusTotal API, REST APIs, JSON`) — https://github.com/sanskar00-debug/security_soar_playbook_engine
