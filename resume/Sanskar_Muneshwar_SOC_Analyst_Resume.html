@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sanskar D. Muneshwar — SOC Analyst Resume</title>
+  <title>Sanskar D. Muneshwar — Junior / L1 SOC Analyst Resume</title>
   <style>
-    /* Clean, single-column ATS-safe typography — zero images, tables, or layout hacks */
     @page {
       size: letter;
-      margin: 0.24in 0.38in 0.24in 0.38in;
+      margin: 0.28in 0.42in;
     }
 
     * {
@@ -19,8 +18,8 @@
 
     html, body {
       font-family: "Segoe UI", "Calibri", "Liberation Sans", Arial, sans-serif;
-      font-size: 7.95pt;
-      line-height: 1.22;
+      font-size: 8.15pt;
+      line-height: 1.25;
       color: #16202e;
       background: #e9edf2;
       -webkit-print-color-adjust: exact;
@@ -32,14 +31,12 @@
       min-height: 11in;
       margin: 0 auto;
       background: #ffffff;
-      padding: 0.28in 0.4in;
+      padding: 0.28in 0.42in;
       box-shadow: 0 8px 30px rgba(15, 23, 42, 0.14);
     }
 
     @media print {
-      html, body {
-        background: #ffffff;
-      }
+      html, body { background: #ffffff; }
       .page {
         width: auto;
         min-height: auto;
@@ -49,15 +46,14 @@
       }
     }
 
-    /* Header */
     header {
       border-bottom: 1.8px solid #0f294a;
-      padding-bottom: 4.5pt;
-      margin-bottom: 4.8pt;
+      padding-bottom: 5pt;
+      margin-bottom: 5.5pt;
     }
 
     h1 {
-      font-size: 17.5pt;
+      font-size: 18pt;
       font-weight: 800;
       letter-spacing: 0.4pt;
       color: #0b1f3a;
@@ -66,18 +62,17 @@
     }
 
     .headline {
-      font-size: 8.8pt;
+      font-size: 9pt;
       font-weight: 700;
       color: #125875;
-      margin-top: 1.5pt;
-      letter-spacing: 0.12pt;
+      margin-top: 1.8pt;
     }
 
     .contact {
-      margin-top: 2.2pt;
+      margin-top: 2.5pt;
       font-size: 7.55pt;
       color: #2c3e55;
-      line-height: 1.32;
+      line-height: 1.35;
     }
 
     .contact a {
@@ -86,18 +81,13 @@
       font-weight: 600;
     }
 
-    .contact a:hover {
-      text-decoration: underline;
-    }
-
     .sep {
       color: #7a8aa0;
       margin: 0 3.5pt;
     }
 
-    /* Sections */
     section {
-      margin-bottom: 3.6pt;
+      margin-bottom: 4.8pt;
     }
 
     section:last-child {
@@ -105,44 +95,39 @@
     }
 
     h2 {
-      font-size: 8.1pt;
+      font-size: 8.2pt;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.7pt;
+      letter-spacing: 0.72pt;
       color: #0b1f3a;
-      border-bottom: 0.85px solid #cbd5e1;
-      padding-bottom: 1.1pt;
-      margin-bottom: 2.6pt;
+      border-bottom: 0.9px solid #cbd5e1;
+      padding-bottom: 1.2pt;
+      margin-bottom: 3pt;
     }
 
     p.summary {
-      font-size: 7.75pt;
-      line-height: 1.24;
+      font-size: 7.95pt;
+      line-height: 1.28;
       color: #1e293b;
-      text-align: left;
     }
 
-    /* Skills */
     .skill-list {
-      display: block;
       list-style: none;
     }
 
     .skill-list li {
-      font-size: 7.6pt;
-      line-height: 1.22;
-      margin-bottom: 1.3pt;
+      font-size: 7.75pt;
+      line-height: 1.26;
+      margin-bottom: 1.6pt;
       color: #1e293b;
     }
 
     .skill-list li strong {
       color: #0b1f3a;
-      font-weight: 700;
     }
 
-    /* Entry rows */
     .entry {
-      margin-bottom: 2.5pt;
+      margin-bottom: 3.4pt;
     }
 
     .entry:last-child {
@@ -153,11 +138,11 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 6pt;
+      gap: 8pt;
     }
 
     .entry-title {
-      font-size: 8.05pt;
+      font-size: 8.2pt;
       font-weight: 700;
       color: #0b1f3a;
     }
@@ -168,7 +153,7 @@
     }
 
     .entry-meta {
-      font-size: 7.35pt;
+      font-size: 7.45pt;
       font-weight: 600;
       color: #334155;
       white-space: nowrap;
@@ -176,10 +161,10 @@
     }
 
     .entry-sub {
-      font-size: 7.25pt;
+      font-size: 7.3pt;
       color: #0f4c81;
-      margin-top: 0.15pt;
-      margin-bottom: 0.9pt;
+      margin-top: 0.2pt;
+      margin-bottom: 1pt;
     }
 
     .entry-sub a {
@@ -199,44 +184,35 @@
     }
 
     ul.bullets li {
-      font-size: 7.45pt;
-      line-height: 1.19;
+      font-size: 7.65pt;
+      line-height: 1.23;
       color: #1e293b;
-      margin-bottom: 0.7pt;
+      margin-bottom: 0.9pt;
     }
 
     ul.bullets li strong {
       color: #0b1f3a;
-      font-weight: 700;
     }
 
-    /* Labs & Certifications compact rows */
     .compact-list {
       margin-left: 11pt;
     }
 
     .compact-list li {
-      font-size: 7.5pt;
-      line-height: 1.21;
+      font-size: 7.65pt;
+      line-height: 1.25;
       color: #1e293b;
-      margin-bottom: 1.1pt;
+      margin-bottom: 1.3pt;
     }
 
     .compact-list li strong {
       color: #0b1f3a;
-      font-weight: 700;
-    }
-
-    .compact-list a {
-      color: #0f4c81;
-      text-decoration: none;
-      font-weight: 600;
     }
 
     .edu-note {
-      font-size: 7.45pt;
+      font-size: 7.55pt;
       color: #334155;
-      margin-top: 0.5pt;
+      margin-top: 0.6pt;
     }
   </style>
 </head>
@@ -244,32 +220,31 @@
   <main class="page">
     <header>
       <h1>Sanskar D. Muneshwar</h1>
-      <div class="headline">SOC Analyst (L1 / L2) | Cybersecurity &amp; Threat Detection Analyst</div>
+      <div class="headline">Junior / L1 SOC Analyst | Log Analysis &amp; Incident Triage</div>
       <div class="contact">
         Maharashtra, India<span class="sep">|</span>+91-7058431760<span class="sep">|</span><a href="mailto:sanskarmuneshwar2004@gmail.com">sanskarmuneshwar2004@gmail.com</a><br />
-        <a href="https://linkedin.com/in/sanskar-muneshwar">linkedin.com/in/sanskar-muneshwar</a><span class="sep">|</span><a href="https://github.com/sanskar00-debug">github.com/sanskar00-debug</a><span class="sep">|</span><a href="https://tryhackme.com/p/zerotw02">tryhackme.com/p/zerotw02</a><span class="sep">|</span><a href="https://kc7cyber.com/profile/Zero-two02">kc7cyber.com/profile/Zero-two02</a>
+        <a href="https://sanskar00-debug.github.io/soc-portfolio/">sanskar00-debug.github.io/soc-portfolio</a><span class="sep">|</span><a href="https://linkedin.com/in/sanskar-muneshwar">linkedin.com/in/sanskar-muneshwar</a><span class="sep">|</span><a href="https://github.com/sanskar00-debug">github.com/sanskar00-debug</a><span class="sep">|</span><a href="https://kc7cyber.com/profile/Zero-two02">kc7cyber.com/profile/Zero-two02</a>
       </div>
     </header>
 
     <section>
-      <h2>Professional Summary</h2>
+      <h2>Summary</h2>
       <p class="summary">
-        Detail-driven SOC Analyst (L1 / L2) and Cybersecurity Analyst with 2+ years of enterprise infrastructure diagnostics, multi-server log investigation, and SLA-bound root-cause triage across 100+ global accounts at Foresight Innovations (in support of NCR Atleos). Proficient in SIEM monitoring and query analysis (Splunk, Microsoft Sentinel, Wazuh, KQL, Oracle SQL), network packet inspection (Wireshark, Nmap), threat intelligence enrichment (VirusTotal, AbuseIPDB), and building Python-based SOAR playbooks, Kafka log pipelines, and CIS cloud posture checks. Ranked #4,333 globally on KC7 Cyber (247 investigations solved) and Top 30% on TryHackMe.
+        Junior / L1 SOC Analyst candidate with 2+ years of real SLA-bound production log investigation, multi-server troubleshooting, and Oracle SQL diagnostics across 100+ global enterprise accounts at Foresight Innovations (in support of NCR Atleos). Built practical Python alert-automation, Kafka log-ingestion, and cloud config audit scripts. Completed KC7 Cyber's <strong>Security Analyst I</strong> path (7/7 modules, #4,024 global rank, 310 KQL questions solved) and actively deepening SIEM and packet-analysis fundamentals.
       </p>
     </section>
 
     <section>
       <h2>Technical Skills</h2>
       <ul class="skill-list">
-        <li><strong>SIEM, SOC &amp; Threat Intel:</strong> Splunk, Microsoft Sentinel, Wazuh, Windows Event Viewer, KQL (Kusto Query Language), VirusTotal API, AbuseIPDB, Alert Triage, IoC Enrichment, Log Correlation, Root-Cause Analysis (RCA), SOAR Automation, CSPM (CIS Benchmarks).</li>
-        <li><strong>Network Security &amp; Protocols:</strong> Wireshark, Nmap, TCP/IP, IPv4/IPv6, DNS, HTTP/HTTPS, Routing &amp; Switching, NetFlow, Syslog, Packet &amp; Traffic Anomaly Analysis, Perimeter Containment.</li>
-        <li><strong>Scripting, Pipelines &amp; Data:</strong> Python (pandas, scikit-learn, requests, pymongo), SQL (Oracle SQL, MySQL), Linux Shell, Apache Kafka (KRaft/Docker), MongoDB, JSON/Log Parsing, REST APIs, ChatOps Webhooks, Tableau Public.</li>
-        <li><strong>Foundations &amp; Security Domains:</strong> Operating Systems (Windows &amp; Linux), DBMS, Data Structures &amp; Algorithms, Behavioral Anomaly Detection (K-Means), Pyramid of Pain, Brute-Force &amp; Exfiltration Detection.</li>
+        <li><strong>Used in Work &amp; Projects:</strong> Oracle SQL, MySQL, Python (pandas, scikit-learn, requests, pymongo), KQL (KC7 Cyber), VirusTotal API, Multi-Server Log Triage, Root-Cause Analysis (RCA), SLA Incident Handling, Linux CLI, Apache Kafka (Docker), MongoDB, JSON / REST APIs, Tableau Public, Git.</li>
+        <li><strong>Lab Exposure (Actively Building):</strong> Splunk (Intro Lab), Microsoft Sentinel, Wazuh, Wireshark, Nmap, AbuseIPDB, Windows Event Viewer, Burp Suite (Basics).</li>
+        <li><strong>Fundamentals:</strong> TCP/IP, IPv4/IPv6, DNS, HTTP/HTTPS, Routing &amp; Switching, NetFlow/Syslog Concepts, Operating Systems, DBMS, Data Structures &amp; Algorithms, Pyramid of Pain, CIS Control Concepts.</li>
       </ul>
     </section>
 
     <section>
-      <h2>Professional Experience</h2>
+      <h2>Experience</h2>
 
       <div class="entry">
         <div class="entry-head">
@@ -277,8 +252,8 @@
           <div class="entry-meta">Aug 2026 – Sep 2026</div>
         </div>
         <ul class="bullets">
-          <li>Completed a 6-week structured program analyzing operational datasets in <strong>Python and SQL</strong> to surface anomalies, outliers, and irregular behavioral patterns relevant to security telemetry and risk triage.</li>
-          <li>Built and documented an end-to-end predictive modeling notebook (<strong>IBM-SkillsBuild-Housing-AI-Prediction</strong>), applying feature preprocessing, validation metrics, and reproducible reporting workflows.</li>
+          <li>Completed a 6-week internship analyzing operational datasets in <strong>Python and SQL</strong> to identify outliers, missing patterns, and irregular records.</li>
+          <li>Documented an end-to-end modeling notebook (<strong>IBM-SkillsBuild-Housing-AI-Prediction</strong>) covering preprocessing, validation metrics, and clean reporting.</li>
         </ul>
       </div>
 
@@ -288,80 +263,79 @@
           <div class="entry-meta">Mar 2024 – Jun 2026</div>
         </div>
         <ul class="bullets">
-          <li>Executed root-cause incident investigations, network/runtime telemetry monitoring, and multi-server log diagnostics across <strong>100+ global enterprise accounts</strong> under strict SLA response baselines.</li>
-          <li>Queried enterprise <strong>Oracle SQL</strong> databases and parsed server application logs to isolate abnormal activity, authentication failures, latency spikes, and system integrity issues before service escalation.</li>
-          <li>Partnered with engineering and DBA teams to deliver reproducible log evidence, timeline reconstructions, and structured handoff notes, <strong>reducing escalation triage cycles by 25%</strong>.</li>
+          <li>Performed root-cause incident investigations, runtime/network telemetry checks, and multi-server log diagnostics across <strong>100+ global enterprise accounts</strong> under strict SLA response targets.</li>
+          <li>Queried enterprise <strong>Oracle SQL</strong> databases and parsed server application logs to isolate errors, authentication failures, latency spikes, and system integrity issues before escalation.</li>
+          <li>Partnered with engineering and DBA teams to deliver reproducible log evidence and structured incident timelines, <strong>reducing escalation triage cycles by 25%</strong>.</li>
         </ul>
       </div>
     </section>
 
     <section>
-      <h2>Security &amp; Detection Engineering Projects</h2>
+      <h2>Security Projects (Labs &amp; Tooling)</h2>
 
       <div class="entry">
         <div class="entry-head">
-          <div class="entry-title">Security SOAR Playbook Engine &amp; ChatOps Pipeline</div>
+          <div class="entry-title">SOAR Playbook Script</div>
           <div class="entry-meta">Python, VirusTotal API, REST APIs, JSON</div>
         </div>
         <div class="entry-sub"><a href="https://github.com/sanskar00-debug/security_soar_playbook_engine">github.com/sanskar00-debug/security_soar_playbook_engine</a></div>
         <ul class="bullets">
-          <li>Engineered a decoupled SOAR engine (<code>webhook_routing_spec.json</code>) that intercepts detection alerts, enriches adversary IPs via the <strong>VirusTotal API</strong> with automatic simulation fallback, triggers perimeter IP isolation playbooks, and dispatches color-coded ChatOps incident cards to accelerate Tier-1 triage.</li>
-          <li>Enforced zero-trust secret handling via environment variables (<code>.env.example</code> / <code>.gitignore</code>) to prevent API key exposure in version control.</li>
+          <li>Wrote a Python alert-response script that enriches flagged IPs via the <strong>VirusTotal API</strong> (with mock simulation fallback), runs a local Windows IP-blocking batch script, and posts formatted webhook alerts routed via <code>webhook_routing_spec.json</code>.</li>
+          <li>Stored API keys in local <code>.env</code> environment variables (excluded via <code>.gitignore</code>) to prevent credential leaks in version control.</li>
         </ul>
       </div>
 
       <div class="entry">
         <div class="entry-head">
-          <div class="entry-title">Real-Time Threat Ingestion &amp; SIEM Log Streaming Pipeline</div>
+          <div class="entry-title">Real-Time Log Ingestion Pipeline</div>
           <div class="entry-meta">Python, Apache Kafka, Docker, MongoDB, Linux</div>
         </div>
         <div class="entry-sub"><a href="https://github.com/sanskar00-debug/realtime-logstream-ingestion-pipeline">github.com/sanskar00-debug/realtime-logstream-ingestion-pipeline</a></div>
         <ul class="bullets">
-          <li>Architected a containerized <strong>Apache Kafka (KRaft)</strong> and <strong>MongoDB</strong> pipeline using <code>kafka-python-ng</code> and <code>pymongo</code> to sanitize and normalize multi-server firewall telemetry feeds, <strong>reducing target query latency by 20%</strong>.</li>
-          <li>Implemented real-time triage rules inside the stream consumer flagging <strong>brute-force vectors</strong> (&ge;5 sequential failed logins) and <strong>data exfiltration spikes</strong> (&gt;400 MB transfer velocity) for immediate SOC review.</li>
+          <li>Built a local Dockerized <strong>Apache Kafka (KRaft)</strong> and <strong>MongoDB</strong> pipeline using <code>kafka-python-ng</code> and <code>pymongo</code> to normalize mock firewall/auth JSON logs into a consistent query schema.</li>
+          <li>Added stream-consumer threshold rules flagging <strong>brute-force spikes</strong> (&ge;5 sequential failed logins) and <strong>high-volume transfers</strong> (&gt;400 MB) for triage review.</li>
         </ul>
       </div>
 
       <div class="entry">
         <div class="entry-head">
-          <div class="entry-title">Security Telemetry Anomaly Detection &amp; Threat Clustering Engine</div>
+          <div class="entry-title">Auth Log Anomaly Clustering</div>
           <div class="entry-meta">Python, Scikit-Learn, K-Means, Pandas</div>
         </div>
         <div class="entry-sub"><a href="https://github.com/sanskar00-debug/security-telemetry-anomaly-engine">github.com/sanskar00-debug/security-telemetry-anomaly-engine</a></div>
         <ul class="bullets">
-          <li>Built an unsupervised ML pipeline applying <code>StandardScaler</code> normalization and <strong>K-Means clustering</strong> over failed login counts, session durations, and payload volumes to isolate insider-threat and exfiltration outliers without labeled attack signatures.</li>
-          <li>Automated SIEM-ready alert exports (<code>high_risk_security_alerts.csv</code>) structured for ingestion into Splunk, Elastic, or Microsoft Sentinel triage queues.</li>
+          <li>Built a learning pipeline combining <code>StandardScaler</code> normalization and <strong>K-Means clustering</strong> over sample login/transfer logs to isolate high-risk outliers and export structured triage CSV rows (<code>high_risk_security_alerts.csv</code>).</li>
         </ul>
       </div>
 
       <div class="entry">
         <div class="entry-head">
-          <div class="entry-title">Cloud Security Posture Engine (CSPM)</div>
-          <div class="entry-meta">Python, CIS Benchmarks, JSON, Pandas</div>
+          <div class="entry-title">Cloud Config Audit Script (CSPM)</div>
+          <div class="entry-meta">Python, CIS Rules, JSON, Pandas</div>
         </div>
         <div class="entry-sub"><a href="https://github.com/sanskar00-debug/cloud-security-posture-engine">github.com/sanskar00-debug/cloud-security-posture-engine</a></div>
         <ul class="bullets">
-          <li>Developed a declarative policy-auditing engine (<code>compliance_rules.json</code>) scanning cloud asset inventories across <strong>storage</strong> (public exposure, encryption), <strong>network</strong> (unrestricted edge ports), and <strong>identity</strong> (MFA, key lifecycle), exporting normalized drift reports (<code>cloud_compliance_drift_report.csv</code>).</li>
+          <li>Scripted declarative CIS-inspired rule checks (<code>compliance_rules.json</code>) against mock cloud asset JSON configs across storage exposure/encryption, open ingress ports, and IAM MFA/key hygiene, exporting a flat drift CSV report.</li>
         </ul>
       </div>
 
       <div class="entry">
         <div class="entry-head">
-          <div class="entry-title">Cisco Enterprise Network Telemetry &amp; Incident Dashboard</div>
-          <div class="entry-meta">Tableau Public, NetFlow, Syslog, SQL, Python</div>
+          <div class="entry-title">Network Telemetry Dashboard</div>
+          <div class="entry-meta">Tableau Public, NetFlow, Syslog, SQL</div>
         </div>
-        <div class="entry-sub"><a href="https://github.com/sanskar00-debug/Cisco-Network-Telemetry-Dashboard">github.com/sanskar00-debug/Cisco-Network-Telemetry-Dashboard</a> <span class="stack">| Interactive Tableau Live Demo linked in repository</span></div>
+        <div class="entry-sub"><a href="https://github.com/sanskar00-debug/Cisco-Network-Telemetry-Dashboard">github.com/sanskar00-debug/Cisco-Network-Telemetry-Dashboard</a> <span class="stack">| Live Tableau demo linked in repo</span></div>
         <ul class="bullets">
-          <li>Built an interactive telemetry monitor tracking <strong>6,400+ simulated network transactions</strong> across firewalls, core routers, and edge switches to pinpoint packet-drop spikes, bandwidth anomalies, and regional threat clusters across cloud availability zones.</li>
+          <li>Created an interactive Tableau Public dashboard on sample syslog/NetFlow events to visualize packet-drop spikes, device health across firewalls/routers/switches, and regional event patterns.</li>
         </ul>
       </div>
     </section>
 
     <section>
-      <h2>Hands-On Labs &amp; Threat Hunting</h2>
+      <h2>Hands-On Labs</h2>
       <ul class="compact-list">
-        <li><strong>KC7 Cyber (Zero-two02):</strong> Level 20 | <strong>Global Rank #4,333</strong> | <strong>9,047 points</strong> | <strong>247 questions solved</strong> | 9 badges | 16+ hrs active play | <em>Security Analyst I</em> path (6/7 modules). Completed <em>KQL 101</em> (30/30, #3,637), <em>VirusTotal Fundamentals</em> (43/43, #2,282), <em>A Scandal in Valdoria</em> (80/80), <em>CloutHaus</em> (34/34), and <em>A Rap Beef</em> (35/35).</li>
-        <li><strong>TryHackMe (zerotw02):</strong> Rank <strong>0x3 Pathfinder (Top 30%, Silver League)</strong> | <strong>11 rooms completed</strong> including Medium detection labs <em>Windows Threat Detection 1</em> &amp; <em>Linux Threat Detection 1</em>, plus <em>Windows/Linux Logging for SOC</em>, <em>Network Traffic Basics</em>, and <em>Pyramid of Pain</em>.</li>
+        <li><strong>KC7 Cyber (Zero-two02):</strong> Completed <strong>Security Analyst I path (7/7 modules)</strong> | Level 20 | Global Rank <strong>#4,024</strong> | <strong>9,671 pts</strong> | <strong>310 KQL questions solved</strong> | 11 badges | 18.5 hrs active play. Completed <em>Jojo's Hospital</em> (61/61), <em>KQL 101</em> (30/30, #3,637), <em>VirusTotal Fundamentals</em> (43/43, #2,282), <em>A Scandal in Valdoria</em> (80/80), and <em>CloutHaus</em> (34/34).</li>
+        <li><strong>TryHackMe (zerotw02):</strong> Ongoing foundational practice — 12 rooms completed including <em>Introduction to SIEM</em>, <em>Windows &amp; Linux Threat Detection 1</em>, <em>Windows/Linux Logging for SOC</em>, <em>Network Traffic Basics</em>, and <em>Pyramid of Pain</em>.</li>
       </ul>
     </section>
 
@@ -372,11 +346,11 @@
           <div class="entry-title">Bachelor of Engineering (B.E.), Computer Science &amp; Engineering <span class="muted">— SGBAU, Amravati, Maharashtra</span></div>
           <div class="entry-meta">2022 – 2026</div>
         </div>
-        <div class="edu-note"><strong>Relevant Coursework:</strong> Network Technologies, Operating Systems, Database Management Systems (DBMS), Data Structures &amp; Algorithms.</div>
+        <div class="edu-note"><strong>Coursework:</strong> Network Technologies, Operating Systems, Database Management Systems (DBMS), Data Structures &amp; Algorithms.</div>
       </div>
       <ul class="compact-list" style="margin-top: 2.5pt;">
         <li><strong>Networking Basics</strong> — Cisco Networking Academy (Nov 2026)</li>
-        <li><strong>IBM SkillsBuild Data Analytics with AI Internship Program</strong> — IBM &amp; AICTE (Sep 2026) | Credential ID: <code>IBMACBHDAI0651</code></li>
+        <li><strong>IBM SkillsBuild Data Analytics with AI Internship Program</strong> — IBM &amp; AICTE (Sep 2026) | ID: <code>IBMACBHDAI0651</code></li>
         <li><strong>SQL Basics for Beginners</strong> — Saint Louis University / Excelerate (Aug 2026)</li>
       </ul>
     </section>

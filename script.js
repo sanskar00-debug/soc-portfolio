@@ -31,8 +31,7 @@ if event["failed_logins"] >= 5:
 elif event["payload_mb"] > 400.0:
     flag = "DATA_EXFILTRATION_VECTOR"
 else:
-    flag = "NORMAL_BASELINE"
-# Result: -20% target query latency vs. unnormalized logs`,
+    flag = "NORMAL_BASELINE"`,
     html: [
       `<span class="c-line"><span class="c-dim"># Broker: Docker Kafka (KRaft :9092) -> MongoDB (:27017)</span></span>`,
       `<span class="c-line"><span class="c-cyan">if</span> event[<span class="c-amber">"failed_logins"</span>] &gt;= <span class="c-green">5</span>:</span>`,
@@ -40,8 +39,8 @@ else:
       `<span class="c-line"><span class="c-cyan">elif</span> event[<span class="c-amber">"payload_mb"</span>] &gt; <span class="c-green">400.0</span>:</span>`,
       `<span class="c-line">    alert = <span class="c-red">"DATA_EXFILTRATION_VECTOR"</span></span>`,
       `<span class="c-line"><span class="c-cyan">else</span>:</span>`,
-      `<span class="c-line">    alert = <span class="c-green">"AUTHORIZED_BASELINE"</span></span>`,
-      `<span class="c-line"><span class="c-dim"># Outcome: 20% reduction in target query latency</span></span>`
+      `<span class="c-line">    alert = <span class="c-green">"NORMAL_BASELINE"</span></span>`,
+      `<span class="c-line"><span class="c-dim"># Normalizes raw JSON keys before storing in MongoDB</span></span>`
     ].join("")
   },
   kmeans: {
@@ -64,98 +63,65 @@ sess_4412,10.0.4.52,1,4210.8,2,CRITICAL_EXFILTRATION`,
 
 const CASE_STUDIES = {
   soar: {
-    category: "SOAR & CHATOPS AUTOMATION",
-    title: "Security SOAR Playbook Engine",
-    problem: "Tier-1 SOC analysts lose valuable response minutes manually looking up suspicious IPs, writing escalation tickets, and executing perimeter blocks across disconnected consoles.",
-    architecture: `[Detection Output]\n  └─► soar_playbook_engine.py (Python + requests)\n        ├─► VirusTotal API Enrichment (dual-mode simulation fallback)\n        ├─► config/webhook_routing_spec.json (declarative routing)\n        ├─► playbooks/automated_ip_containment.bat (perimeter block)\n        └─► Color-Coded ChatOps Webhook Card (SOC channel)`,
+    category: "TIER-1 ALERT AUTOMATION",
+    title: "SOAR Playbook Script",
+    problem: "Manually checking suspicious IPs, running containment commands, and formatting escalation messages eats up repetitive time during Tier-1 triage.",
+    architecture: `[Alert Payload]\n  └─► soar_playbook_engine.py (Python + requests)\n        ├─► VirusTotal API lookup (falls back to mock data if no API key)\n        ├─► config/webhook_routing_spec.json (severity routing)\n        ├─► playbooks/automated_ip_containment.bat (local block script)\n        └─► Formatted Webhook Card (ChatOps channel)`,
     highlights: [
-      "Decoupled routing logic from Python execution using a declarative JSON specification schema.",
-      "Zero-trust credential hygiene via .env.example and .gitignore preventing leaked API keys.",
-      "Fail-safe simulation fallback keeps triage pipelines testable when live API keys are absent."
+      "Reads severity thresholds and alert formatting from an external JSON config file.",
+      "Uses .env environment variables (excluded via .gitignore) to keep API keys out of Git.",
+      "Includes a simulation fallback so the workflow can be tested locally without live API credits."
     ],
     repo: "https://github.com/sanskar00-debug/security_soar_playbook_engine"
   },
   kafka: {
-    category: "STREAMING SIEM & LOG PIPELINE",
-    title: "Real-Time Threat Ingestion & Log Pipeline",
-    problem: "Raw multi-server firewall telemetry arrives inconsistently and causes slow query response times during active investigations when stored without normalization.",
-    architecture: `[real_producer.py]\n  └─► Apache Kafka (KRaft mode · Docker · :9092)\n        └─► real_consumer.py (sanitization + triage rules)\n              ├─► Brute-Force Rule: failed_logins >= 5\n              ├─► Exfiltration Rule: payload_mb > 400.0 MB\n              └─► MongoDB Document Store (Docker · :27017)`,
+    category: "LOG INGESTION & RULE TRIAGE",
+    title: "Real-Time Log Ingestion Pipeline",
+    problem: "Unnormalized multi-server log streams have inconsistent field names, making filtering and rule evaluation slow and error-prone during investigations.",
+    architecture: `[real_producer.py — mock firewall/auth feed]\n  └─► Apache Kafka (KRaft mode · Docker · :9092)\n        └─► real_consumer.py (field normalization + threshold checks)\n              ├─► Flag: failed_logins >= 5  -> BRUTE_FORCE_VECTOR\n              ├─► Flag: payload_mb > 400.0  -> DATA_EXFILTRATION_VECTOR\n              └─► MongoDB (Docker · :27017)`,
     highlights: [
-      "Built fully containerized orchestration with Docker Kafka (KRaft) and MongoDB.",
-      "Standardizes inconsistent JSON field keys before indexing to stop downstream query failures.",
-      "Reduced target query latency by 20% while classifying live brute-force and exfiltration alerts."
+      "Runs end-to-end locally in Docker containers using kafka-python-ng and pymongo.",
+      "Standardizes JSON field keys before storage so downstream queries stay consistent.",
+      "Separates routine baseline events from threshold-triggered alerts for faster review."
     ],
     repo: "https://github.com/sanskar00-debug/realtime-logstream-ingestion-pipeline"
   },
   kmeans: {
-    category: "UNSUPERVISED ML THREAT DETECTION",
-    title: "Security Telemetry Anomaly Engine",
-    problem: "Static signature rules generate alert fatigue while missing low-and-slow credential stuffing or novel exfiltration patterns with no historical labels.",
-    architecture: `[Raw Auth Telemetry: failed logins, duration, payload MB]\n  └─► StandardScaler Z-Score Normalization\n        └─► K-Means Clustering (Euclidean Distance)\n              ├─► Cluster 0: Authorized Baseline (90–95%)\n              ├─► Cluster 1: HIGH_RISK_BRUTE_FORCE\n              └─► Cluster 2: CRITICAL_EXFILTRATION\n                    └─► documents/high_risk_security_alerts.csv`,
+    category: "BEHAVIORAL OUTLIER EXPERIMENT",
+    title: "Auth Log Anomaly Clustering",
+    problem: "Exploring how simple statistical clustering can separate unusual login/transfer spikes from normal baseline sessions without pre-labeled attack data.",
+    architecture: `[Sample Auth Log CSV: failed logins, duration, payload MB]\n  └─► StandardScaler (Z-score scaling)\n        └─► K-Means Clustering (3 clusters)\n              ├─► Cluster 0: Normal Baseline Sessions\n              ├─► Cluster 1: HIGH_RISK_BRUTE_FORCE\n              └─► Cluster 2: CRITICAL_EXFILTRATION\n                    └─► documents/high_risk_security_alerts.csv`,
     highlights: [
-      "Requires zero labeled attack datasets—resilient against modified or zero-day patterns.",
-      "Prevents scalar dominance between discrete login counters and multi-GB payload transfers.",
-      "Exports clean CSV artifacts ready for Splunk, Elastic, or Microsoft Sentinel ingestion."
+      "Applies StandardScaler so large MB transfer values do not overpower failed-login counts.",
+      "Outputs structured CSV alerts (session_id, source_ip, risk_level) easy to inspect or import.",
+      "Built as a learning project demonstrating Python data prep applied to security logs."
     ],
     repo: "https://github.com/sanskar00-debug/security-telemetry-anomaly-engine"
   },
   cspm: {
-    category: "CLOUD SECURITY POSTURE MANAGEMENT",
-    title: "Cloud Security Posture Engine (CSPM)",
-    problem: "Configuration drift in cloud storage, ingress rules, and identity policies frequently exposes enterprise assets before periodic manual audits catch them.",
-    architecture: `[data/mock_cloud_infrastructure.json]\n  └─► cloud_cspm_audit_engine.py\n        ├─► Policy Rules: config/compliance_rules.json (CIS)\n        ├─► Storage (public exposure / at-rest encryption)\n        ├─► Network (unrestricted edge ports)\n        ├─► Identity (MFA enforcement / key lifecycle)\n        └─► cloud_compliance_drift_report.csv`,
+    category: "CONFIGURATION DRIFT AUDITING",
+    title: "Cloud Config Audit Script (CSPM)",
+    problem: "Checking cloud resource configs by hand makes it easy to miss publicly exposed storage buckets, open edge ports, or accounts missing MFA.",
+    architecture: `[data/mock_cloud_infrastructure.json]\n  └─► cloud_cspm_audit_engine.py\n        ├─► Rules: config/compliance_rules.json (CIS-inspired)\n        ├─► Storage: public access & encryption flags\n        ├─► Network: unrestricted ingress ports\n        ├─► Identity: MFA & access-key age checks\n        └─► cloud_compliance_drift_report.csv`,
     highlights: [
-      "Declarative JSON rule definitions separate policy baselines from audit engine code.",
-      "Evaluates three high-impact cloud risk vectors across multi-tier infrastructure assets.",
-      "Exports normalized CSV drift logs directly consumable by BI and SOC dashboards."
+      "Keeps policy rules in JSON separate from the Python runner for straightforward edits.",
+      "Outputs a flat CSV report summarizing each failing resource and control domain.",
+      "Models basic CSPM checks locally against mock infrastructure inventory data."
     ],
     repo: "https://github.com/sanskar00-debug/cloud-security-posture-engine"
   },
   cisco: {
-    category: "NETWORK TELEMETRY & VISUALIZATION",
-    title: "Cisco Enterprise Network Telemetry Monitor",
-    problem: "Distributed network hardware generates dense syslog and NetFlow data where sudden packet-drop spikes and regional anomalies are hard to spot in raw tables.",
-    architecture: `[Syslog & NetFlow Events — 6,400+ simulated transactions]\n  └─► Normalized SQL Storage (MySQL / Oracle SQL)\n        └─► Python Anomaly Filtering\n              └─► Interactive Tableau Public Command Dashboard`,
+    category: "NETWORK LOG VISUALIZATION",
+    title: "Network Telemetry Dashboard",
+    problem: "Scanning raw syslog and NetFlow tables makes bandwidth spikes and recurring packet drops slow to spot during triage.",
+    architecture: `[Sample Syslog & NetFlow Events]\n  └─► Cleaned SQL/CSV Dataset\n        └─► Interactive Tableau Public Dashboard`,
     highlights: [
-      "Unified hardware health mapping across Firewalls, Core Routers, and Edge Switches.",
-      "Granular timeline tracking bandwidth velocity and consecutive packet-drop anomalies.",
-      "Public live interactive dashboard hosted on Tableau Public."
+      "Breaks down device categories across Firewalls, Core Routers, and Edge Switches.",
+      "Plots timeline trends for bandwidth usage and packet-drop spikes.",
+      "Published publicly on Tableau Public so reviewers can click through live."
     ],
     repo: "https://github.com/sanskar00-debug/Cisco-Network-Telemetry-Dashboard",
     demo: "https://public.tableau.com/views/Book1_17925810876030/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link"
-  },
-  "ai-data": {
-    category: "DATA ENGINEERING & ANALYTICS",
-    title: "AI-Powered Opportunity Analytics",
-    problem: "Evaluating large-scale registration and participation cohorts required structured cleaning and multi-dimensional KPI tracking.",
-    architecture: `[8,500+ Academic Opportunity Records]\n  └─► Python & Pandas ETL Pipeline\n        └─► Geographic & Milestone Engagement Dashboard`,
-    highlights: [
-      "Processed 8,500+ records tracking engagement milestones and geographic trends.",
-      "Demonstrates clean Python data pipeline practices complementing security telemetry work."
-    ],
-    repo: "https://github.com/sanskar00-debug/AI-Powered-Data-Analysis-Team-15"
-  },
-  brief: {
-    category: "AI AUTOMATION WORKFLOW",
-    title: "Multi-Stage AI Executive Brief System",
-    problem: "Analysts and leaders spend hours condensing dense, unstructured reports into verified executive summaries.",
-    architecture: `[Unstructured Report Input]\n  └─► 3-Stage Prompt Chain (Streamlit + LangChain + Gemini API)\n        └─► Structured Executive Brief with Integrity Checks`,
-    highlights: [
-      "Multi-stage verification reduces hallucinated numbers in board-ready summaries.",
-      "Showcases practical API orchestration and structured output validation."
-    ],
-    repo: "https://github.com/sanskar00-debug/Multi-Stage-AI-Productivity-System"
-  },
-  ecoroute: {
-    category: "IOT TELEMETRY & OPTIMIZATION",
-    title: "EcoRoute AI — Predictive Route Optimizer",
-    problem: "Static municipal collection routes cause unnecessary fuel consumption and missed overflow events.",
-    architecture: `[Real-Time IoT Bin Telemetry]\n  └─► Predictive Demand Engine (Python)\n        └─► Dynamic Truck Routing (up to 30% emissions cut)`,
-    highlights: [
-      "Applies real-time telemetry ingestion concepts to physical IoT infrastructure.",
-      "Models dynamic optimization delivering up to 30% projected carbon reduction."
-    ],
-    repo: "https://github.com/sanskar00-debug/EcoRoute-AI"
   }
 };
 
@@ -474,6 +440,8 @@ document.addEventListener("DOMContentLoaded", () => {
           const pct = Math.round((kc7.careerPath.completed / Math.max(1, kc7.careerPath.total)) * 100);
           setText("kc7PathName", `Career Path: ${kc7.careerPath.name}`);
           setText("kc7PathMeta", `${kc7.careerPath.completed} / ${kc7.careerPath.total} modules (${pct}%)`);
+          setText("kpiKc7Path", `${kc7.careerPath.completed} / ${kc7.careerPath.total}`);
+          setText("kpiKc7PathMeta", `${pct === 100 ? "Path completed" : "In progress"}${kc7.hoursPlayed ? ` · ${kc7.hoursPlayed} hrs hands-on` : ""}`);
           const fill = document.getElementById("kc7PathFill");
           if (fill) fill.style.width = `${pct}%`;
         }
