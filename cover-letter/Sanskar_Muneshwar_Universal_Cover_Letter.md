@@ -1,39 +1,27 @@
-# Universal Cover Letter — Sanskar D. Muneshwar (Junior / L1 SOC Analyst)
-*(Replace the bracketed fields below before sending. Editable print-ready styling is in `Sanskar_Muneshwar_Universal_Cover_Letter.html`.)*
+**SANSKAR D. MUNESHWAR**
+**Junior / L1 SOC Analyst | Log Analysis & Incident Triage**
+Maharashtra, India | +91-7058431760 | sanskarmuneshwar2004@gmail.com
+LinkedIn: linkedin.com/in/sanskar-muneshwar | GitHub: github.com/sanskar00-debug
+Portfolio: sanskar00-debug.github.io/soc-portfolio | KC7 Cyber: Zero-two02 | TryHackMe: zerotw02
 
 ---
 
-**Sanskar D. Muneshwar**
-Junior / L1 SOC Analyst | Log Analysis & Incident Triage
-Maharashtra, India | +91-7058431760 | sanskarmuneshwar2004@gmail.com
-Portfolio: https://sanskar00-debug.github.io/soc-portfolio/ | LinkedIn: https://linkedin.com/in/sanskar-muneshwar
-GitHub: https://github.com/sanskar00-debug | KC7 Cyber: https://kc7cyber.com/profile/Zero-two02
+**Subject: Application for Junior / L1 SOC Analyst Role**
 
-**[Date]**
+---
 
-**[Hiring Manager Name / Security Operations Recruiting Team]**
-**[Company Name]**
-**[Company City / Remote]**
+Dear Hiring Manager,
 
-**Re: Application for [Role Title — e.g., Junior / L1 SOC Analyst]**
+I am writing to express my strong interest in the Junior / L1 SOC Analyst position within your security operations team. With over two years of hands-on experience in multi-server log investigation, runtime telemetry monitoring, and root-cause incident triage under strict SLAs, I am eager to help your team monitor, investigate, and respond to security alerts accurately and reliably.
 
-Dear **[Hiring Manager / Recruiting Team]**,
+While pursuing my B.E. in Computer Science & Engineering, I worked part-time as a Customer Support Engineer at Foresight Innovations Pvt. Ltd. (Akola, in support of NCR Atleos) from March 2024 through June 2026, troubleshooting production infrastructure across 100+ global enterprise accounts. In this role, I queried enterprise SQL databases, parsed server application logs, and analyzed runtime telemetry to isolate errors, authentication failures, latency spikes, and system integrity issues before escalation. By partnering with engineering and DBA teams with reproducible log evidence and clear incident timelines, I helped ensure clean escalation handoffs. I further strengthened my data analysis workflow through the IBM SkillsBuild & AICTE Data Analytics with AI Internship (August–September 2026) and earned Cisco's Networking Basics certification (November 2026).
 
-I am applying for the **[Role Title]** role at **[Company Name]**, listed on **[Job Board / Company Careers Page / Referral Name]**. I am a Junior / L1 SOC Analyst candidate with two years of real SLA-bound log troubleshooting across 100+ global enterprise accounts, looking to bring strong investigative discipline and fast learning speed to your Tier-1 security operations team.
+Beyond operational troubleshooting, I have built five focused security projects available on my GitHub and portfolio site. These include a Python SOAR Playbook Script that enriches flagged IPs via the VirusTotal API, triggers a local Windows IP-blocking script, and posts formatted webhook alerts; a Dockerized Apache Kafka and MongoDB log ingestion pipeline flagging brute-force (>=5 failed logins) and high-volume transfer (>400 MB) events; a K-Means anomaly clustering script that exports structured triage CSV rows; a CIS-inspired Cloud Config Audit Script (CSPM) for mock cloud inventories; and an interactive Tableau Public network telemetry dashboard. I also completed KC7 Cyber's Security Analyst I path (7/7 modules, #4,024 global rank, 9,671 points, and 310 investigation questions solved across labs including Jojo's Hospital, KQL 101, and VirusTotal Fundamentals), alongside 12 foundational SOC rooms on TryHackMe including Introduction to SIEM and Windows/Linux Threat Detection 1.
 
-At **Foresight Innovations Pvt Ltd** (in support of NCR Atleos, part-time concurrent with my B.E.), my day-to-day work centered on investigating production incidents through evidence, not guesswork. I queried enterprise **Oracle SQL** databases and parsed multi-server application logs to isolate errors, authentication failures, and latency spikes—and worked closely with engineering and DBA teams to document clear, reproducible incident timelines for smooth escalation handoffs. During my **IBM SkillsBuild & AICTE internship**, I also practiced identifying outliers in operational datasets with Python and SQL.
+I bring a disciplined, evidence-first mindset suited for fast-paced Tier-1 SOC operations, with practical foundations in TCP/IP networking, Linux CLI, Python, SQL, and KQL—while continuing to deepen my hands-on experience with Splunk, Microsoft Sentinel, Wazuh, and Wireshark. I would welcome the opportunity to discuss how my operational log-investigation background and security projects can support your team.
 
-To build hands-on security fundamentals ahead of my first full-time SOC role, I have focused on practical labs and small working scripts:
-
-- **Completed KC7 Cyber Security Analyst I Path (7/7 modules):** Ranked **#4,024 globally** with **310 investigation questions solved** (including *Jojo's Hospital* ransomware lab, *KQL 101*, and *VirusTotal Fundamentals* at #2,282), alongside ongoing foundational SOC rooms on TryHackMe.
-- **Tier-1 Python Automation:** Built a VirusTotal API lookup and webhook-alert script (with local IP-blocking batch script) plus a CIS-inspired JSON config audit script for mock cloud storage, network, and IAM inventories.
-- **Log Pipeline & Triage Practice:** Built a local Dockerized **Apache Kafka & MongoDB** log-normalization pipeline with brute-force (>=5 failed logins) and high-volume transfer (>400 MB) rules, plus a K-Means clustering lab that exports triage CSV rows.
-
-Alongside my daily Python and SQL work, I am actively building deeper hands-on experience with Splunk, Microsoft Sentinel, Wazuh, and Wireshark. What draws me to **[Company Name]** is **[one brief line about the company's SOC, MSSP, or security mission]**.
-
-I bring calm execution under SLAs, clear documentation for L1-to-L2 handoffs, and the Python/SQL habits to handle real log volume accurately. Thank you for your time—my resume is attached, and my portfolio and repositories are linked below.
+Thank you for your time and consideration.
 
 Sincerely,
 
 **Sanskar D. Muneshwar**
-+91-7058431760 | sanskarmuneshwar2004@gmail.com | Portfolio | GitHub | LinkedIn | KC7 Cyber
