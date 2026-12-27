@@ -71,7 +71,7 @@
         "architecture": "[Sample Auth Log CSV: failed logins, duration, payload MB]\n  └─► StandardScaler (Z-score scaling)\n        └─► K-Means Clustering (3 clusters)\n              ├─► Cluster 0: Normal Baseline Sessions\n              ├─► Cluster 1: HIGH_RISK_BRUTE_FORCE\n              └─► Cluster 2: CRITICAL_EXFILTRATION\n                    └─► documents/high_risk_security_alerts.csv",
         "highlights": [
           "Applies StandardScaler so large MB transfer values do not overpower failed-login counts.",
-          "Outputs structured CSV alerts (session_id, source_ip, risk_level) easy to inspect or import.",
+          "Outputs structured CSV rows (Failed_Logins, Data_Transferred_MB, Threat_Cluster) easy to inspect.",
           "Built as a learning project demonstrating Python data prep applied to security logs."
         ],
         "repo": "https://github.com/sanskar00-debug/security-telemetry-anomaly-engine"

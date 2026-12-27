@@ -46,17 +46,18 @@ else:
   kmeans: {
     file: "documents/high_risk_security_alerts.csv",
     source: "Source: github.com/sanskar00-debug/security-telemetry-anomaly-engine",
-    raw: `session_id,source_ip,failed_logins,payload_mb,assigned_cluster,risk_level
-sess_9021,192.168.1.104,24,12.4,1,HIGH_RISK_BRUTE_FORCE
-sess_4412,10.0.4.52,1,4210.8,2,CRITICAL_EXFILTRATION`,
+    raw: `Failed_Logins,Data_Transferred_MB,Threat_Cluster
+21,462.23,2
+19,460.54,2
+16,525.89,2`,
     html: [
-      `<span class="c-line"><span class="c-dim"># Unsupervised K-Means + StandardScaler SIEM Export</span></span>`,
-      `<span class="c-line"><span class="c-cyan">session_id,source_ip,failed,payload_mb,cluster,risk_level</span></span>`,
-      `<span class="c-line">sess_9021,<span class="c-amber">192.168.1.104</span>,24,12.4,1,<span class="c-amber">HIGH_RISK_BRUTE_FORCE</span></span>`,
-      `<span class="c-line">sess_4412,<span class="c-red">10.0.4.52</span>,1,4210.8,2,<span class="c-red">CRITICAL_EXFILTRATION</span></span>`,
+      `<span class="c-line"><span class="c-dim"># Unsupervised K-Means + StandardScaler CSV Output</span></span>`,
+      `<span class="c-line"><span class="c-cyan">Failed_Logins,Data_Transferred_MB,Threat_Cluster</span></span>`,
+      `<span class="c-line">21,<span class="c-amber">462.23</span>,<span class="c-red">2</span></span>`,
+      `<span class="c-line">19,<span class="c-amber">460.54</span>,<span class="c-red">2</span></span>`,
+      `<span class="c-line">16,<span class="c-amber">525.89</span>,<span class="c-red">2</span></span>`,
       `<span class="c-line"></span>`,
-      `<span class="c-line"><span class="c-dim"># Cluster 0: Authorized Baseline (90-95%)</span></span>`,
-      `<span class="c-line"><span class="c-dim"># Ready for Splunk / Sentinel / Elastic ingestion</span></span>`
+      `<span class="c-line"><span class="c-dim"># Synthetic 500-row lab (450 baseline / 50 elevated)</span></span>`
     ].join("")
   }
 };
