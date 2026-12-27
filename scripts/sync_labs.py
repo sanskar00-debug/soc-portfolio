@@ -74,10 +74,14 @@ def write_summary(rows: list[tuple[str, str, str]]) -> None:
 
 
 def sync_github_repo_count(projects: dict) -> tuple[bool, str, str]:
-    req = urllib.request.Request(
-        GITHUB_USER_URL,
-        headers={"User-Agent": "sanskar-soc-portfolio-daily-sync/1.1"},
-    )
+    headers = {
+        "User-Agent": "sanskar-soc-portfolio-daily-sync/1.2",
+        "Accept": "application/vnd.github+json",
+    }
+    token = os.getenv("GITHUB_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(GITHUB_USER_URL, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
             user = json.loads(resp.read().decode("utf-8"))
@@ -161,11 +165,12 @@ def parse_kc7_overview(text: str, kc7: dict) -> tuple[bool, list[str]]:
     return changed, updates
 
 
-def parse_kc7_investigations(text: str, kc7: dict) -> tuple[bool, list[str]]:
+def parse_kc7_investigations_rows(rows_data: list[list[str]], body_text: str, kc7: dict) -> tuple[bool, list[str]]:
+    """Parse exact <td> cell arrays from KC7's investigations table (immune to tab-shift bugs)."""
     changed = False
     updates: list[str] = []
 
-    played_match = re.search(r"(\d+)\s+played,\s+[\d,]+\s+questions?\s+solved", text, re.IGNORECASE)
+    played_match = re.search(r"(\d+)\s+played,\s+[\d,]+\s+questions?\s+solved", body_text, re.IGNORECASE)
     if played_match:
         val = int(played_match.group(1))
         if kc7.get("gamesPlayed") != val:
@@ -173,28 +178,33 @@ def parse_kc7_investigations(text: str, kc7: dict) -> tuple[bool, list[str]]:
             changed = True
             updates.append(f"gamesPlayed={val}")
 
-    rows = []
-    for line in text.splitlines():
-        parts = [p.strip() for p in line.split("\t") if p.strip()]
-        if len(parts) < 5 or parts[0].lower() == "investigation":
+    parsed = []
+    difficulties = {"beginner", "intermediate", "advanced", "challenging", "easy", "medium", "hard"}
+    for cells in rows_data:
+        if len(cells) < 5:
             continue
-        name, _diff, prog, pts, rank = parts[0], parts[1], parts[2], parts[3], parts[4]
-        clean_name = name.split(":")[0].replace("🌎", "").strip()
-        if clean_name.lower() == "how to play kc7":
+        name = re.sub(r"\s+", " ", cells[0]).split(":")[0].replace("🌎", "").strip()
+        prog = re.sub(r"\s+", " ", cells[2]).strip()
+        pts = re.sub(r"\s+", " ", cells[3]).strip()
+        rank = re.sub(r"\s+", " ", cells[4]).strip()
+        # Sanity guard: never allow a Difficulty label or blank/zero-progress row to overwrite featured list
+        if not name or name.lower() in difficulties or name.lower() == "how to play kc7":
+            continue
+        if prog.startswith("0 of "):
             continue
         prog_short = re.sub(r"\s+of\s+", "/", prog)
-        if clean_name.upper() == "DAILY7":
-            meta = f"Best Rank {rank}"
-            clean_name = "DAILY7 Live Challenges"
-        elif rank and rank.startswith("#"):
+        if name.upper() == "DAILY7":
+            meta = f"Best Rank {rank}" if rank.startswith("#") else f"{prog_short} · {pts} pts"
+            name = "DAILY7 Live Challenges"
+        elif rank.startswith("#"):
             meta = f"{prog_short} · Rank {rank}"
         else:
             meta = f"{prog_short} · {pts} pts"
-        rows.append({"name": clean_name, "meta": meta, "tone": "mono"})
+        parsed.append({"name": name, "meta": meta, "tone": "mono"})
 
-    if rows:
-        daily = [r for r in rows if r["name"].startswith("DAILY7")]
-        others = [r for r in rows if not r["name"].startswith("DAILY7")]
+    if parsed:
+        daily = [r for r in parsed if r["name"].startswith("DAILY7")]
+        others = [r for r in parsed if not r["name"].startswith("DAILY7")]
         featured = (others[:5] + daily[:1])[:6]
         if kc7.get("investigations") != featured:
             kc7["investigations"] = featured
@@ -289,15 +299,19 @@ def sync_browser_profiles(labs: dict) -> tuple[bool, bool, list[tuple[str, str, 
                     changed = True
                     kc7_updates.extend(u1)
 
-                # Investigations tab
+                # Investigations tab (read real <td> cells directly — no tab-split shifting)
                 try:
                     page.goto(KC7_INVESTIGATIONS_URL, wait_until="domcontentloaded", timeout=35000)
                     page.wait_for_function(
-                        "() => document.body && /investigations/i.test(document.body.innerText) && /\\bplayed\\b/i.test(document.body.innerText)",
+                        "() => document.querySelectorAll('table tbody tr').length > 0",
                         timeout=20000,
                     )
                     page.wait_for_timeout(1000)
-                    c2, u2 = parse_kc7_investigations(page.inner_text("body"), kc7)
+                    rows_data = page.eval_on_selector_all(
+                        "table tbody tr",
+                        "trs => trs.map(tr => Array.from(tr.querySelectorAll('td')).map(td => (td.innerText || td.textContent || '').trim()))",
+                    )
+                    c2, u2 = parse_kc7_investigations_rows(rows_data, page.inner_text("body"), kc7)
                     if c2:
                         changed = True
                         kc7_updates.extend(u2)

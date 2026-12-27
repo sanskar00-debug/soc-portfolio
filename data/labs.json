@@ -21,28 +21,33 @@
     },
     "investigations": [
       {
-        "name": "Beginner",
-        "meta": "1,535 · #1,936 pts",
+        "name": "The Blame Game",
+        "meta": "18/18 · Rank #1,936",
         "tone": "mono"
       },
       {
-        "name": "Challenging",
-        "meta": "91 · #910 pts",
+        "name": "Jojo's Hospital",
+        "meta": "61/61 · Rank #4,356",
         "tone": "mono"
       },
       {
-        "name": "Beginner",
-        "meta": "610 · #4,356 pts",
+        "name": "KQL 101",
+        "meta": "30/30 · Rank #3,637",
         "tone": "mono"
       },
       {
-        "name": "Beginner",
-        "meta": "1,645 · #3,637 pts",
+        "name": "VirusTotal Fundamentals",
+        "meta": "43/43 · Rank #2,282",
         "tone": "mono"
       },
       {
-        "name": "Beginner",
-        "meta": "2,620 · #2,282 pts",
+        "name": "A Scandal in Valdoria",
+        "meta": "80/80 · Rank #8,784",
+        "tone": "mono"
+      },
+      {
+        "name": "DAILY7 Live Challenges",
+        "meta": "Best Rank #910",
         "tone": "mono"
       }
     ]

@@ -27,6 +27,8 @@ jobs:
           playwright install chromium --with-deps
 
       - name: Sync public KC7, TryHackMe & GitHub stats (zero API keys)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/sync_labs.py
 
       - name: Commit updated JSON if changed
