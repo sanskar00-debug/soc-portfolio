@@ -815,6 +815,12 @@ code, .mono { font-family: var(--font-mono); }
   white-space: nowrap;
   display: inline-block;
   width: fit-content;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.labs-updated-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--accent);
 }
 
 /* ================= Small Threat Detection Radar ================= */

@@ -447,7 +447,7 @@ document.addEventListener("DOMContentLoaded", () => {
     .then(res => (res.ok ? res.json() : Promise.reject(new Error(res.statusText))))
     .then(data => {
       if (data.lastUpdated) {
-        setText("labsUpdated", `Synced: ${data.lastUpdated}`);
+        setText("labsUpdated", `Synced: ${data.lastUpdated} ↗`);
       }
 
       const kc7 = data.kc7;
