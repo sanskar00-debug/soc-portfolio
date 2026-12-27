@@ -1,15 +1,18 @@
 """Zero-API-key daily tracker for KC7 Cyber, TryHackMe, and GitHub.
 
 Runs automatically via GitHub Actions (no secrets or API keys needed).
-Uses only public profile pages / public GitHub API and fails gracefully: if any
-site rate-limits or changes layout, that section keeps its previous verified value
-instead of breaking the build or wiping your data.
+Key reliability improvements:
+- Uses domcontentloaded + explicit text-ready waits instead of hanging networkidle.
+- Never silently fakes success: writes a clear Markdown report to $GITHUB_STEP_SUMMARY
+  and emits ::warning:: annotations if KC7 or TryHackMe blocks or times out.
+- Only updates lastUpdated when at least one live lab profile actually loaded.
 """
 
 from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import pathlib
 import re
 import sys
@@ -37,48 +40,70 @@ def save_json(path: pathlib.Path, data: dict) -> None:
         f.write("\n")
 
 
-def sync_github_repo_count(projects: dict) -> bool:
-    """Refresh public repository count automatically using GitHub's free public API."""
+def looks_blocked(text: str) -> bool:
+    t = text.lower()
+    return (
+        "just a moment" in t
+        or "checking your browser" in t
+        or "verify you are human" in t
+        or "attention required" in t
+        or "cf-browser-verification" in t
+    )
+
+
+def warn(msg: str) -> None:
+    print(f"::warning::{msg}")
+
+
+def write_summary(rows: list[tuple[str, str, str]]) -> None:
+    summary_path = os.getenv("GITHUB_STEP_SUMMARY")
+    lines = [
+        "### Daily Portfolio Sync Report",
+        "",
+        "| Source | Status | Details |",
+        "| :--- | :--- | :--- |",
+    ]
+    for source, status, details in rows:
+        safe_details = details.replace("|", "\\|").replace("\n", " ")
+        lines.append(f"| {source} | **{status}** | {safe_details} |")
+    md = "\n".join(lines) + "\n"
+    print("\n" + md)
+    if summary_path:
+        with open(summary_path, "a", encoding="utf-8") as f:
+            f.write(md)
+
+
+def sync_github_repo_count(projects: dict) -> tuple[bool, str, str]:
     req = urllib.request.Request(
         GITHUB_USER_URL,
-        headers={"User-Agent": "sanskar-soc-portfolio-daily-sync/1.0"},
+        headers={"User-Agent": "sanskar-soc-portfolio-daily-sync/1.1"},
     )
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
             user = json.loads(resp.read().decode("utf-8"))
         count = user.get("public_repos")
-        if isinstance(count, int) and count > 0 and projects.get("githubRepoCount") != count:
-            projects["githubRepoCount"] = count
-            print(f"[OK] GitHub public_repos updated -> {count}")
-            return True
+        if isinstance(count, int) and count > 0:
+            if projects.get("githubRepoCount") != count:
+                projects["githubRepoCount"] = count
+                return True, "UPDATED", f"public_repos -> {count}"
+            return False, "OK (unchanged)", f"public_repos = {count}"
+        return False, "WARN", "public_repos missing in response"
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-        print(f"[WARN] GitHub sync skipped: {exc}")
-    return False
+        warn(f"GitHub sync failed: {exc}")
+        return False, "ERROR", str(exc)
 
 
-def parse_kc7_overview(text: str, kc7: dict) -> bool:
-    """Parse KC7 Cyber Overview innerText matching its exact label-over-value layout.
-
-    Real KC7 innerText examples:
-      "646 of 4,511 XP to level 21"
-      "Global rank\n#4,024"
-      "Points\n9,671"
-      "Streak\n8 days"
-      "310 questions solved"
-      "Badges\n11"   /   "Badges (11)"
-      "18.5 hours of play"
-      "Security Analyst I\n7 of 7 modules, complete"
-    """
+def parse_kc7_overview(text: str, kc7: dict) -> tuple[bool, list[str]]:
     changed = False
+    updates: list[str] = []
 
     def set_if_changed(key: str, val) -> None:
         nonlocal changed
         if kc7.get(key) != val:
             kc7[key] = val
             changed = True
-            print(f"[OK] KC7 {key} updated -> {val}")
+            updates.append(f"{key}={val}")
 
-    # Level from "XP to level 21" (current level = next - 1) OR fallback "^\s*(\d+)\s*\nZero-two02"
     xp_match = re.search(r"XP\s+to\s+level\s+(\d+)", text, re.IGNORECASE)
     if xp_match:
         set_if_changed("level", max(1, int(xp_match.group(1)) - 1))
@@ -87,58 +112,58 @@ def parse_kc7_overview(text: str, kc7: dict) -> bool:
         if lvl_match:
             set_if_changed("level", int(lvl_match.group(1)))
 
-    # Global rank
+    title_match = re.search(r"Zero-two02\s*\n\s*([^,\n]+),\s*joined", text, re.IGNORECASE)
+    if title_match:
+        set_if_changed("title", title_match.group(1).strip())
+
     rank_match = re.search(r"Global\s+rank\s*\n?\s*#([\d,]+)", text, re.IGNORECASE)
     if rank_match:
         set_if_changed("globalRank", f"#{rank_match.group(1)}")
 
-    # Total points
     pts_match = re.search(r"(?:^|\n)\s*Points\s*\n?\s*([\d,]+)", text, re.IGNORECASE)
     if pts_match:
         set_if_changed("points", pts_match.group(1))
 
-    # Streak days
-    streak_match = re.search(r"(?:^|\n)\s*Streak\s*\n?\s*(\d+)\s*days?", text, re.IGNORECASE)
-    if streak_match:
-        set_if_changed("streakDays", int(streak_match.group(1)))
+    # Prefer Longest streak for portfolio display when available
+    long_streak_match = re.search(r"Longest\s+(\d+)\s*days?", text, re.IGNORECASE)
+    if long_streak_match:
+        set_if_changed("streakDays", int(long_streak_match.group(1)))
+    else:
+        streak_match = re.search(r"(?:^|\n)\s*Streak\s*\n?\s*(\d+)\s*days?", text, re.IGNORECASE)
+        if streak_match:
+            set_if_changed("streakDays", int(streak_match.group(1)))
 
-    # Questions solved
     q_match = re.search(r"([\d,]+)\s+questions?\s+solved", text, re.IGNORECASE)
     if q_match:
         set_if_changed("questionsSolved", int(q_match.group(1).replace(",", "")))
 
-    # Badges count ("Badges\n11" or "Badges (11)")
     b_match = re.search(r"(?:^|\n)\s*Badges\s*\n\s*(\d+)|Badges\s*\((\d+)\)", text, re.IGNORECASE)
     if b_match:
         set_if_changed("badges", int(b_match.group(1) or b_match.group(2)))
 
-    # Hours played ("18.5 hours of play")
     h_match = re.search(r"([\d.]+)\s+hours?\s+of\s+play", text, re.IGNORECASE)
     if h_match:
         set_if_changed("hoursPlayed", h_match.group(1))
 
-    # Games played count
     g_match = re.search(r"(?:^|\n)\s*Games\s*\n?\s*(\d+)", text, re.IGNORECASE)
     if g_match:
         set_if_changed("gamesTotal", int(g_match.group(1)))
 
-    # Career path progress
-    cp_match = re.search(r"Career\s+paths?\s*\n?\s*([^\n]+)\s*\n\s*(\d+)\s+of\s+(\d+)\s+modules", text, re.IGNORECASE)
+    cp_match = re.search(r"Security\s+Analyst\s+I\s*\n?\s*(\d+)\s+of\s+(\d+)\s+modules", text, re.IGNORECASE)
     if cp_match:
-        name = cp_match.group(1).strip()
-        done, total = int(cp_match.group(2)), int(cp_match.group(3))
-        cp = kc7.setdefault("careerPath", {"name": name, "completed": done, "total": total})
-        if cp.get("name") != name or cp.get("completed") != done or cp.get("total") != total:
-            cp["name"], cp["completed"], cp["total"] = name, done, total
+        done, total = int(cp_match.group(1)), int(cp_match.group(2))
+        cp = kc7.setdefault("careerPath", {"name": "Security Analyst I", "completed": done, "total": total})
+        if cp.get("completed") != done or cp.get("total") != total:
+            cp["completed"], cp["total"] = done, total
             changed = True
-            print(f"[OK] KC7 careerPath updated -> {name} {done}/{total}")
+            updates.append(f"path={done}/{total}")
 
-    return changed
+    return changed, updates
 
 
-def parse_kc7_investigations(text: str, kc7: dict) -> bool:
-    """Parse KC7 Investigations tab table into the featured investigations list."""
+def parse_kc7_investigations(text: str, kc7: dict) -> tuple[bool, list[str]]:
     changed = False
+    updates: list[str] = []
 
     played_match = re.search(r"(\d+)\s+played,\s+[\d,]+\s+questions?\s+solved", text, re.IGNORECASE)
     if played_match:
@@ -146,7 +171,7 @@ def parse_kc7_investigations(text: str, kc7: dict) -> bool:
         if kc7.get("gamesPlayed") != val:
             kc7["gamesPlayed"] = val
             changed = True
-            print(f"[OK] KC7 gamesPlayed updated -> {val}")
+            updates.append(f"gamesPlayed={val}")
 
     rows = []
     for line in text.splitlines():
@@ -167,7 +192,6 @@ def parse_kc7_investigations(text: str, kc7: dict) -> bool:
             meta = f"{prog_short} · {pts} pts"
         rows.append({"name": clean_name, "meta": meta, "tone": "mono"})
 
-    # Keep top 6 most impressive/recent investigations (put DAILY7 at the bottom)
     if rows:
         daily = [r for r in rows if r["name"].startswith("DAILY7")]
         others = [r for r in rows if not r["name"].startswith("DAILY7")]
@@ -175,28 +199,21 @@ def parse_kc7_investigations(text: str, kc7: dict) -> bool:
         if kc7.get("investigations") != featured:
             kc7["investigations"] = featured
             changed = True
-            print(f"[OK] KC7 investigations list updated ({len(featured)} items)")
+            updates.append(f"investigations={len(featured)}")
 
-    return changed
+    return changed, updates
 
 
-def parse_thm_text(text: str, thm: dict) -> bool:
-    """Parse TryHackMe innerText matching its concatenated number-before-label layout.
-
-    Real TryHackMe innerText examples:
-      "Top 30%Ranking"
-      "9Highest streak"
-      "SilverHighest league"
-      "223 events in the last year"
-    """
+def parse_thm_text(text: str, thm: dict) -> tuple[bool, list[str]]:
     changed = False
+    updates: list[str] = []
 
     def set_if_changed(key: str, val) -> None:
         nonlocal changed
         if thm.get(key) != val:
             thm[key] = val
             changed = True
-            print(f"[OK] THM {key} updated -> {val}")
+            updates.append(f"{key}={val}")
 
     top_match = re.search(r"(Top\s+\d+%)(?:\s*Ranking)?", text, re.IGNORECASE)
     if top_match:
@@ -222,51 +239,88 @@ def parse_thm_text(text: str, thm: dict) -> bool:
     if league_match:
         set_if_changed("league", f"{league_match.group(1).title()} League")
 
-    return changed
+    return changed, updates
 
 
-def sync_browser_profiles(labs: dict) -> bool:
-    """Use Playwright headless Chromium (in CI) to read public KC7 & TryHackMe profiles."""
+def sync_browser_profiles(labs: dict) -> tuple[bool, bool, list[tuple[str, str, str]]]:
+    """Returns (any_changed, any_live_ok, report_rows)."""
+    report: list[tuple[str, str, str]] = []
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        print("[INFO] Playwright not installed; skipping headless profile checks.")
-        return False
+        warn("Playwright not installed; skipping KC7 & TryHackMe live checks.")
+        return False, False, [
+            ("KC7 Cyber", "SKIPPED", "Playwright not installed"),
+            ("TryHackMe", "SKIPPED", "Playwright not installed"),
+        ]
 
     changed = False
+    any_ok = False
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
+        browser = p.chromium.launch(
+            headless=True,
+            args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
+        )
         context = browser.new_context(
             user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             viewport={"width": 1280, "height": 900},
+            locale="en-US",
         )
         page = context.new_page()
 
-        # 1. KC7 Cyber Overview
+        # 1. KC7 Cyber
         kc7 = labs.setdefault("kc7", {})
+        kc7_updates: list[str] = []
         try:
-            page.goto(KC7_PROFILE_URL, wait_until="networkidle", timeout=40000)
-            page.wait_for_timeout(3000)
+            page.goto(KC7_PROFILE_URL, wait_until="domcontentloaded", timeout=35000)
+            page.wait_for_function(
+                "() => document.body && /global\\s+rank/i.test(document.body.innerText)",
+                timeout=25000,
+            )
+            page.wait_for_timeout(1200)
             kc7_overview = page.inner_text("body")
-            print(f"[INFO] KC7 overview length={len(kc7_overview)} | sample={kc7_overview[:160]!r}")
-            if parse_kc7_overview(kc7_overview, kc7):
-                changed = True
-        except Exception as exc:
-            print(f"[WARN] KC7 overview sync skipped safely: {exc}")
+            if looks_blocked(kc7_overview):
+                warn("KC7 Cyber returned a bot/Cloudflare challenge page on GitHub runner.")
+                report.append(("KC7 Cyber", "BLOCKED", "Bot/challenge page on runner IP"))
+            else:
+                any_ok = True
+                c1, u1 = parse_kc7_overview(kc7_overview, kc7)
+                if c1:
+                    changed = True
+                    kc7_updates.extend(u1)
 
-        # 2. KC7 Cyber Investigations tab
-        try:
-            page.goto(KC7_INVESTIGATIONS_URL, wait_until="networkidle", timeout=40000)
-            page.wait_for_timeout(2500)
-            kc7_inv = page.inner_text("body")
-            print(f"[INFO] KC7 investigations length={len(kc7_inv)}")
-            if parse_kc7_investigations(kc7_inv, kc7):
-                changed = True
-        except Exception as exc:
-            print(f"[WARN] KC7 investigations sync skipped safely: {exc}")
+                # Investigations tab
+                try:
+                    page.goto(KC7_INVESTIGATIONS_URL, wait_until="domcontentloaded", timeout=35000)
+                    page.wait_for_function(
+                        "() => document.body && /investigations/i.test(document.body.innerText) && /\\bplayed\\b/i.test(document.body.innerText)",
+                        timeout=20000,
+                    )
+                    page.wait_for_timeout(1000)
+                    c2, u2 = parse_kc7_investigations(page.inner_text("body"), kc7)
+                    if c2:
+                        changed = True
+                        kc7_updates.extend(u2)
+                except Exception as exc:
+                    warn(f"KC7 investigations tab skipped: {exc}")
 
-        # 3. TryHackMe (capture API totalDocs from network response + DOM fallback)
+                if kc7_updates:
+                    report.append(("KC7 Cyber", "UPDATED", ", ".join(kc7_updates)))
+                else:
+                    report.append(("KC7 Cyber", "OK (unchanged)", f"{kc7.get('globalRank')} · {kc7.get('points')} pts · {kc7.get('questionsSolved')} solved"))
+        except Exception as exc:
+            sample = ""
+            try:
+                sample = page.inner_text("body")[:140].replace("\n", " ")
+            except Exception:
+                pass
+            status = "BLOCKED" if looks_blocked(sample) else "TIMEOUT/ERROR"
+            warn(f"KC7 Cyber {status}: {exc} | sample={sample!r}")
+            report.append(("KC7 Cyber", status, f"{type(exc).__name__}: {sample or str(exc)[:120]}"))
+
+        # 2. TryHackMe
         thm = labs.setdefault("tryhackme", {})
+        thm_updates: list[str] = []
         captured_room_count: int | None = None
 
         def on_response(resp) -> None:
@@ -284,75 +338,91 @@ def sync_browser_profiles(labs: dict) -> bool:
 
         page.on("response", on_response)
         try:
-            page.goto(THM_PROFILE_URL, wait_until="networkidle", timeout=40000)
-            page.wait_for_timeout(3500)
+            page.goto(THM_PROFILE_URL, wait_until="domcontentloaded", timeout=35000)
+            page.wait_for_function(
+                "() => document.body && /highest\\s*streak/i.test(document.body.innerText)",
+                timeout=25000,
+            )
+            page.wait_for_timeout(1500)
             thm_text = page.inner_text("body")
-            print(f"[INFO] THM body length={len(thm_text)} | sample={thm_text[:160]!r}")
-            if parse_thm_text(thm_text, thm):
-                changed = True
-
-            # Rank title is exposed via aria-label (not innerText)
-            try:
-                rank_btn = page.locator("button[aria-label^='0x']").first
-                if rank_btn.count() > 0:
-                    label = (rank_btn.get_attribute("aria-label") or "").strip()
-                    if label and thm.get("rankTitle") != label:
-                        thm["rankTitle"] = label
-                        changed = True
-                        print(f"[OK] THM rankTitle updated -> {label}")
-            except Exception as exc:
-                print(f"[WARN] THM rankTitle aria-label skipped: {exc}")
-
-            # Open "Show all" rooms modal to trigger completed-rooms network response & count rooms
-            try:
-                show_all = page.locator("button:has-text('Show all')").last
-                if show_all.count() > 0:
-                    show_all.scroll_into_view_if_needed()
-                    show_all.click(timeout=10000)
-                    page.wait_for_timeout(2000)
-            except Exception as exc:
-                print(f"[WARN] THM 'Show all' click skipped: {exc}")
-
-            if captured_room_count is not None:
-                print(f"[INFO] THM API totalDocs={captured_room_count}")
-                if thm.get("roomsCompleted") != captured_room_count:
-                    thm["roomsCompleted"] = captured_room_count
-                    changed = True
-                    print(f"[OK] THM roomsCompleted updated -> {captured_room_count}")
+            if looks_blocked(thm_text):
+                warn("TryHackMe returned a bot/Cloudflare challenge page on GitHub runner.")
+                report.append(("TryHackMe", "BLOCKED", "Bot/challenge page on runner IP"))
             else:
-                # Fallback: paginate modal links
+                any_ok = True
+                c1, u1 = parse_thm_text(thm_text, thm)
+                if c1:
+                    changed = True
+                    thm_updates.extend(u1)
+
                 try:
-                    seen_hrefs: set[str] = set()
-                    for page_idx in range(1, 25):
-                        dialog = page.locator("[role='dialog']").first
-                        if dialog.count() == 0:
-                            break
-                        hrefs = dialog.eval_on_selector_all(
-                            "a[href*='/room/']",
-                            "els => els.map(e => e.getAttribute('href') || '').filter(Boolean)",
-                        )
-                        before = len(seen_hrefs)
-                        for h in hrefs:
-                            seen_hrefs.add(h.split("?")[0].rstrip("/"))
-                        next_btn = dialog.locator("button:has-text('Next')").first
-                        if next_btn.count() == 0 or not next_btn.is_enabled() or (page_idx > 1 and len(seen_hrefs) == before):
-                            break
-                        next_btn.click(timeout=8000)
-                        page.wait_for_timeout(1200)
-                    if seen_hrefs:
-                        total = len(seen_hrefs)
-                        print(f"[INFO] THM modal fallback rooms={total}")
-                        if thm.get("roomsCompleted") != total:
-                            thm["roomsCompleted"] = total
+                    rank_btn = page.locator("button[aria-label^='0x']").first
+                    if rank_btn.count() > 0:
+                        label = (rank_btn.get_attribute("aria-label") or "").strip()
+                        if label and thm.get("rankTitle") != label:
+                            thm["rankTitle"] = label
                             changed = True
-                            print(f"[OK] THM roomsCompleted updated -> {total}")
-                except Exception as exc:
-                    print(f"[WARN] THM modal fallback skipped: {exc}")
+                            thm_updates.append(f"rankTitle={label}")
+                except Exception:
+                    pass
+
+                # Open "Show all" rooms modal to count rooms
+                try:
+                    show_all = page.locator("button:has-text('Show all')").last
+                    if show_all.count() > 0:
+                        show_all.scroll_into_view_if_needed()
+                        show_all.click(timeout=10000)
+                        page.wait_for_timeout(2000)
+                except Exception:
+                    pass
+
+                if captured_room_count is not None:
+                    if thm.get("roomsCompleted") != captured_room_count:
+                        thm["roomsCompleted"] = captured_room_count
+                        changed = True
+                        thm_updates.append(f"roomsCompleted={captured_room_count}")
+                else:
+                    try:
+                        seen_hrefs: set[str] = set()
+                        for page_idx in range(1, 25):
+                            dialog = page.locator("[role='dialog']").first
+                            if dialog.count() == 0:
+                                break
+                            hrefs = dialog.eval_on_selector_all(
+                                "a[href*='/room/']",
+                                "els => els.map(e => e.getAttribute('href') || '').filter(Boolean)",
+                            )
+                            before = len(seen_hrefs)
+                            for h in hrefs:
+                                seen_hrefs.add(h.split("?")[0].rstrip("/"))
+                            next_btn = dialog.locator("button:has-text('Next')").first
+                            if next_btn.count() == 0 or not next_btn.is_enabled() or (page_idx > 1 and len(seen_hrefs) == before):
+                                break
+                            next_btn.click(timeout=8000)
+                            page.wait_for_timeout(1200)
+                        if seen_hrefs and thm.get("roomsCompleted") != len(seen_hrefs):
+                            thm["roomsCompleted"] = len(seen_hrefs)
+                            changed = True
+                            thm_updates.append(f"roomsCompleted={len(seen_hrefs)}")
+                    except Exception:
+                        pass
+
+                if thm_updates:
+                    report.append(("TryHackMe", "UPDATED", ", ".join(thm_updates)))
+                else:
+                    report.append(("TryHackMe", "OK (unchanged)", f"{thm.get('rankTitle')} · {thm.get('roomsCompleted')} rooms · {thm.get('yearlyEvents')} events"))
         except Exception as exc:
-            print(f"[WARN] TryHackMe sync skipped safely: {exc}")
+            sample = ""
+            try:
+                sample = page.inner_text("body")[:140].replace("\n", " ")
+            except Exception:
+                pass
+            status = "BLOCKED" if looks_blocked(sample) else "TIMEOUT/ERROR"
+            warn(f"TryHackMe {status}: {exc} | sample={sample!r}")
+            report.append(("TryHackMe", status, f"{type(exc).__name__}: {sample or str(exc)[:120]}"))
 
         browser.close()
-    return changed
+    return changed, any_ok, report
 
 
 def main() -> int:
@@ -360,17 +430,18 @@ def main() -> int:
     labs = load_json(LABS_PATH)
     projects = load_json(PROJECTS_PATH)
 
-    labs_changed = sync_browser_profiles(labs)
-    projects_changed = sync_github_repo_count(projects)
+    labs_changed, any_lab_ok, lab_report = sync_browser_profiles(labs)
+    projects_changed, gh_status, gh_details = sync_github_repo_count(projects)
 
-    if labs_changed or labs.get("lastUpdated") != today:
+    # Only update lastUpdated when at least one live lab profile actually loaded!
+    if labs_changed or (any_lab_ok and labs.get("lastUpdated") != today):
         labs["lastUpdated"] = today
         save_json(LABS_PATH, labs)
 
     if projects_changed:
         save_json(PROJECTS_PATH, projects)
 
-    print(f"[DONE] Daily sync finished ({today}). labs_changed={labs_changed}, projects_changed={projects_changed}")
+    write_summary(lab_report + [("GitHub Repos", gh_status, gh_details)])
     return 0
 
 

@@ -3,23 +3,28 @@
   "kc7": {
     "platform": "KC7 Cyber",
     "handle": "Zero-two02",
-    "level": 20,
-    "title": "Security Operations Analyst",
+    "level": 22,
+    "title": "Threatscape Scout",
     "profileUrl": "https://kc7cyber.com/profile/Zero-two02",
-    "globalRank": "#4,024",
-    "points": "9,671",
-    "questionsSolved": 310,
-    "badges": 11,
-    "hoursPlayed": "18.5",
-    "streakDays": 8,
-    "gamesPlayed": 8,
-    "gamesTotal": 8,
+    "globalRank": "#3,410",
+    "points": "11,241",
+    "questionsSolved": 333,
+    "badges": 13,
+    "hoursPlayed": "19.0",
+    "streakDays": 10,
+    "gamesPlayed": 9,
+    "gamesTotal": 10,
     "careerPath": {
       "name": "Security Analyst I",
       "completed": 7,
       "total": 7
     },
     "investigations": [
+      {
+        "name": "The Blame Game",
+        "meta": "18/18 · Rank #1,936",
+        "tone": "mono"
+      },
       {
         "name": "Jojo's Hospital",
         "meta": "61/61 · Rank #4,356",
@@ -37,17 +42,12 @@
       },
       {
         "name": "A Scandal in Valdoria",
-        "meta": "80/80 · Rank #8,785",
-        "tone": "mono"
-      },
-      {
-        "name": "CloutHaus",
-        "meta": "34/34 · Rank #5,644",
+        "meta": "80/80 · Rank #8,784",
         "tone": "mono"
       },
       {
         "name": "DAILY7 Live Challenges",
-        "meta": "Best Rank #1,247",
+        "meta": "Best Rank #910",
         "tone": "mono"
       }
     ]
@@ -55,18 +55,33 @@
   "tryhackme": {
     "platform": "TryHackMe",
     "handle": "zerotw02",
-    "rankTitle": "0x3 Pathfinder",
+    "rankTitle": "0x4 Seeker",
     "league": "Silver League",
     "profileUrl": "https://tryhackme.com/p/zerotw02",
     "userPublicId": "6ac09917833aad7bfb54f328",
     "badgeIframeUrl": "https://tryhackme.com/api/v2/badges/public-profile?userPublicId=6ac09917833aad7bfb54f328",
     "ranking": "Top 30%",
-    "roomsCompleted": 12,
-    "yearlyEvents": 223,
-    "bestStreakDays": 9,
-    "streakBadges": "3-Day & 7-Day Streak",
+    "roomsCompleted": 15,
+    "yearlyEvents": 286,
+    "bestStreakDays": 13,
+    "streakBadges": "First alert closed · 7-Day Streak",
     "progressPercent": 100,
     "rooms": [
+      {
+        "name": "Introduction to EDR",
+        "meta": "Easy · 60m",
+        "tone": "green"
+      },
+      {
+        "name": "SOC Fundamentals",
+        "meta": "Easy · 45m",
+        "tone": "green"
+      },
+      {
+        "name": "SOC Role in Blue Team",
+        "meta": "Easy · 30m",
+        "tone": "green"
+      },
       {
         "name": "Introduction to SIEM",
         "meta": "Easy · 120m",
@@ -81,21 +96,6 @@
         "name": "Linux Threat Detection 1",
         "meta": "Medium",
         "tone": "amber"
-      },
-      {
-        "name": "Windows Logging for SOC",
-        "meta": "Easy · 60m",
-        "tone": "green"
-      },
-      {
-        "name": "Linux Logging for SOC",
-        "meta": "Easy · 45m",
-        "tone": "green"
-      },
-      {
-        "name": "Network Traffic Basics",
-        "meta": "Easy · 60m",
-        "tone": "green"
       }
     ]
   }
