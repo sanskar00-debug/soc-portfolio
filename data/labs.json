@@ -1,12 +1,12 @@
 {
-  "lastUpdated": "2026-12-27",
+  "lastUpdated": "2026-12-28",
   "kc7": {
     "platform": "KC7 Cyber",
     "handle": "Zero-two02",
     "level": 22,
     "title": "Threatscape Scout",
     "profileUrl": "https://kc7cyber.com/profile/Zero-two02",
-    "globalRank": "#3,410",
+    "globalRank": "#3,412",
     "points": "11,241",
     "questionsSolved": 333,
     "badges": 13,
@@ -47,7 +47,7 @@
       },
       {
         "name": "DAILY7 Live Challenges",
-        "meta": "Best Rank #910",
+        "meta": "Best Rank #911",
         "tone": "mono"
       }
     ]
