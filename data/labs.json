@@ -1,12 +1,12 @@
 {
-  "lastUpdated": "2026-12-30",
+  "lastUpdated": "2026-12-31",
   "kc7": {
     "platform": "KC7 Cyber",
     "handle": "Zero-two02",
     "level": 22,
     "title": "Threatscape Scout",
     "profileUrl": "https://kc7cyber.com/profile/Zero-two02",
-    "globalRank": "#3,422",
+    "globalRank": "#3,425",
     "points": "11,241",
     "questionsSolved": 333,
     "badges": 13,
@@ -60,7 +60,7 @@
     "profileUrl": "https://tryhackme.com/p/zerotw02",
     "userPublicId": "6ac09917833aad7bfb54f328",
     "badgeIframeUrl": "https://tryhackme.com/api/v2/badges/public-profile?userPublicId=6ac09917833aad7bfb54f328",
-    "ranking": "Top 25%",
+    "ranking": "Top 30%",
     "roomsCompleted": 16,
     "yearlyEvents": 297,
     "bestStreakDays": 13,
